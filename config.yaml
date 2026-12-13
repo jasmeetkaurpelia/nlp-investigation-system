@@ -4,8 +4,10 @@ data_dir: data
 index_dir: data/index
 
 chunking:
-  size_words: 250        # experiment G: chunk size sweep
-  overlap_words: 40
+  size_words: 400
+  overlap_words: 66        # same ratio as in the chunk experiment (size/6)
+  index_type: flat
+  top_k: 5
 
 embedding:
   model: sentence-transformers/all-MiniLM-L6-v2   # experiment G: embedding model comparison

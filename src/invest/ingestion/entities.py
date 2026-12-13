@@ -85,14 +85,36 @@ def extract_entities(text: str, model: str = "en_core_web_sm") -> list[dict]:
 
 
 REL_PATTERNS = [
-    ("acquired", re.compile(r"\b(acquired|acquire[sd]?|acquisition of|completed (?:our|its|the) acquisition of|merged? with)\b", re.I)),
-    ("supplier", re.compile(r"\b(relies? on|rely on|sources?|sourced|foundr(?:y|ies)|supplier|suppliers|manufactured by|"
-                             r"to manufacture|to produce|outsourcing partners?)\b", re.I)),
-    ("customer", re.compile(r"\b(customers?|purchas(?:e|es|ing))\b", re.I)),
+    ("acquired", re.compile(r"\b(acquired|completed (?:our|its|the) acquisition of|acquisition of|merged? with)\b", re.I)),
+    ("invested_in", re.compile(r"\b(invest(?:ed|ment|ments)? in|stake in|preferred stock of)\b", re.I)),
+    ("supplier", re.compile(r"\b(relies? on|rely on|depends? on|sources? [\w\s-]{0,40} from|foundr(?:y|ies)|suppliers? (?:include|such as)|"
+                             r"manufactured by|to manufacture|to produce|outsourcing partners?)\b", re.I)),
+    ("customer", re.compile(r"\b(customers? (?:include|including|such as|purchasing)|is (?:one of )?(?:our|its|the) [\w\s]{0,30}customers?)\b", re.I)),
     ("partner", re.compile(r"\b(partnership with|partner(?:ed)? with|collaborat\w+ with|strategic partnership)\b", re.I)),
     ("competitor", re.compile(r"\b(compet(?:e|es|itor|itors|ition) (?:with|include|such as))\b", re.I)),
-    ("invested_in", re.compile(r"\b(invest(?:ed|ment|ments)? in)\b", re.I)),
 ]
+# Argument-type filter (added after error analysis of the first run: ~20% precision, spaCy labelled products,
+# programmes and acronyms such as 'ESPP', 'FSD', 'Siri AI', 'Standing General Order' as ORG).
+ORG_SUFFIX = re.compile(r"\b(inc|corp|corporation|company|co|ltd|limited|llc|plc|group|holdings|technologies|systems|"
+                        r"electronics|semiconductor|motors|labs?|ag|sa|nv)\.?$", re.I)
+NON_ORG = re.compile(r"\b(stock|share|plan|program|programme|agreement|order|committee|segment|information|data|"
+                     r"inventory|contracts?|service|roof|powerwall|supercharger|robotaxi|iso|standard|act|rule|eps|espp|"
+                     r"office|xbox|siri|cortex|and/or|commission|organization for)\b", re.I)
+
+
+def valid_org(name: str) -> bool:
+    """Precision filter for relation arguments: known (gazetteer) organisations, or names that look like
+    companies (legal suffix, or 2-4 capitalised words) and contain no product/programme/document words."""
+    if name in ALIASES:
+        return True
+    if NON_ORG.search(name) or name.lower().startswith("the ") or len(name) < 3:
+        return False
+    if ORG_SUFFIX.search(name):
+        return True
+    words = name.split()
+    return 2 <= len(words) <= 4 and all(w[:1].isupper() for w in words)
+
+
 FIRST_PERSON = re.compile(r"^(we|our|the company)\b", re.I)
 
 
@@ -116,10 +138,11 @@ def extract_relations(sentence: str, doc_company: str | None, ents: list[dict] |
             continue
         before = [c for p, c in orgs if p < m.start()]
         after = [c for p, c in orgs if p >= m.end()]
-        subj = before[-1] if before else (doc_company if doc_company and FIRST_PERSON.search(sentence.strip()) else None)
+        first_person = re.search(r"\b(we|our|the company)\b", sentence[: m.start()], re.I)
+        subj = before[-1] if before else (doc_company if doc_company and first_person else None)
         obj = next((c for c in after if c != subj), None)
         if rel == "customer" and subj and obj:  # "X is a customer purchasing Y's GPUs" -> Y has customer X
             subj, obj = obj, subj
-        if subj and obj and subj != obj:
+        if subj and obj and subj != obj and valid_org(subj) and valid_org(obj):
             out.append({"subject": subj, "relation": rel, "object": obj, "evidence": sentence[:400]})
     return out

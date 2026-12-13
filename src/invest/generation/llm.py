@@ -7,8 +7,13 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import time
 from pathlib import Path
+
+
+class LLMQuotaExceeded(RuntimeError):
+    """Daily token/request quota exhausted: retrying is pointless until the quota resets."""
 
 
 class LLM:
@@ -46,8 +51,12 @@ class LLM:
                 f.write_text(json.dumps(out))
                 return out
             except Exception as e:  # rate limit / transient
-                wait = min(60, 2 ** attempt * 2)
-                print(f"LLM error ({type(e).__name__}: {str(e)[:120]}), retrying in {wait}s")
+                msg = str(e)
+                if re.search(r"per day|\bTPD\b|\bRPD\b", msg):
+                    raise LLMQuotaExceeded(msg[:300]) from e
+                hint = re.search(r"try again in (?:(\d+)m)?([\d.]+)s", msg)
+                wait = (int(hint.group(1) or 0) * 60 + float(hint.group(2)) + 1) if hint else min(60, 2 ** attempt * 2)
+                print(f"LLM error ({type(e).__name__}: {msg[:160]}), retrying in {wait:.0f}s")
                 time.sleep(wait)
         raise RuntimeError("LLM call failed after retries")
 

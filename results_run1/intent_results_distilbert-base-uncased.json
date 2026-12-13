@@ -1,0 +1,176 @@
+{
+ "n_train": 720,
+ "n_test": 216,
+ "n_eval_queries": 61,
+ "models": {
+  "rules": {
+   "heldout_templates": {
+    "accuracy": 0.6898,
+    "macro_f1": 0.6894
+   },
+   "ms_per_query": 0.009,
+   "eval_queries": {
+    "accuracy": 0.918,
+    "macro_f1": 0.8743
+   }
+  },
+  "tfidf_lr": {
+   "heldout_templates": {
+    "accuracy": 0.7037,
+    "macro_f1": 0.695
+   },
+   "ms_per_query": 0.012,
+   "eval_queries": {
+    "accuracy": 0.9508,
+    "macro_f1": 0.9359
+   }
+  },
+  "distilbert-base-uncased": {
+   "heldout_templates": {
+    "accuracy": 0.9074,
+    "macro_f1": 0.9056
+   },
+   "ms_per_query_batched": 8.941,
+   "history": [
+    {
+     "epoch": 1,
+     "train_loss": 1.4282,
+     "dev_acc": 0.9861
+    },
+    {
+     "epoch": 2,
+     "train_loss": 0.204,
+     "dev_acc": 1.0
+    },
+    {
+     "epoch": 3,
+     "train_loss": 0.0268,
+     "dev_acc": 1.0
+    },
+    {
+     "epoch": 4,
+     "train_loss": 0.0172,
+     "dev_acc": 1.0
+    }
+   ],
+   "train_seconds": 97.5,
+   "n_params": 66958086,
+   "base_model": "distilbert-base-uncased",
+   "eval_queries": {
+    "accuracy": 0.9344,
+    "macro_f1": 0.9266
+   }
+  }
+ },
+ "confusion_eval_queries": {
+  "labels": [
+   "lookup",
+   "temporal",
+   "semantic",
+   "relationship",
+   "multi_hop",
+   "verification"
+  ],
+  "distilbert-base-uncased": [
+   [
+    19,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    5,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    4,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    8,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    16
+   ]
+  ]
+ },
+ "errors_eval_queries": [
+  {
+   "query": "When did Microsoft complete its acquisition of Activision Blizzard?",
+   "gold": "temporal",
+   "rules": "relationship",
+   "tfidf_lr": "temporal",
+   "distilbert-base-uncased": "temporal"
+  },
+  {
+   "query": "What was the combined total revenue of NVIDIA and Microsoft in fiscal 2026?",
+   "gold": "multi_hop",
+   "rules": "multi_hop",
+   "tfidf_lr": "lookup",
+   "distilbert-base-uncased": "lookup"
+  },
+  {
+   "query": "Of the companies that rely on TSMC, which had the highest revenue in fiscal 2026?",
+   "gold": "multi_hop",
+   "rules": "relationship",
+   "tfidf_lr": "multi_hop",
+   "distilbert-base-uncased": "multi_hop"
+  },
+  {
+   "query": "What company did Microsoft acquire in 2023?",
+   "gold": "relationship",
+   "rules": "relationship",
+   "tfidf_lr": "multi_hop",
+   "distilbert-base-uncased": "multi_hop"
+  },
+  {
+   "query": "What supply chain risks does Tesla describe for battery cells and raw materials?",
+   "gold": "semantic",
+   "rules": "relationship",
+   "tfidf_lr": "semantic",
+   "distilbert-base-uncased": "semantic"
+  },
+  {
+   "query": "What was NVIDIA's revenue from its quantum computing division last year?",
+   "gold": "lookup",
+   "rules": "semantic",
+   "tfidf_lr": "lookup",
+   "distilbert-base-uncased": "multi_hop"
+  },
+  {
+   "query": "What is the financial impact of the supplier review mentioned in the Apple memo?",
+   "gold": "semantic",
+   "rules": "relationship",
+   "tfidf_lr": "multi_hop",
+   "distilbert-base-uncased": "verification"
+  }
+ ]
+}

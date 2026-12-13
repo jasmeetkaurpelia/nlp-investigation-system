@@ -96,7 +96,8 @@ def eval_pipeline(inv, Q, name, kwargs, use_llm, out_dir):
                    "rounds": res.get("rounds"), "n_claims": len(res.get("verification", [])),
                    "n_unsupported": sum(v.get("status") == "unsupported" for v in res.get("verification", [])),
                    "latency_ms": round(1000 * (time.perf_counter() - t0), 1), "timings": res.get("timings"), "llm": res.get("llm"),
-                   "n_conflicts": len(res.get("report", {}).get("conflicts", []))}
+                   "n_conflicts": len(res.get("report", {}).get("conflicts", [])),
+                   "llm_fallback": bool(use_llm and (not res.get("llm") or "error" in (res.get("llm") or {})))}
             f.write(json.dumps(rec, default=str) + "\n")
             recs.append(rec)
             print(f"[{name}] {q['id']} {q['type']:28s} correct={rec['correct']:.2f} decision={rec['decision']:8s} {rec['latency_ms']:.0f}ms")
@@ -120,7 +121,8 @@ def summarise(recs):
                      "abstention_recall": round(sum(r["abstained"] for r in una) / len(una), 4) if una else None,
                      "citation_precision": round(sum(cp) / len(cp), 4) if cp else None,
                      "pipeline_evidence_recall": round(sum(er) / len(er), 4) if er else None,
-                     "latency_ms_median": lat[len(lat) // 2], "latency_ms_p90": lat[int(0.9 * (len(lat) - 1))]})
+                     "latency_ms_median": lat[len(lat) // 2], "latency_ms_p90": lat[int(0.9 * (len(lat) - 1))],
+                     "llm_fallbacks": sum(bool(r.get("llm_fallback")) for r in rs)})
     return rows
 
 

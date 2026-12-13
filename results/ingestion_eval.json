@@ -1,0 +1,140 @@
+{
+ "classification": {
+  "n": 29,
+  "accuracy": 1.0,
+  "by_method": {
+   "rule": 29
+  },
+  "confusion": {
+   "annual_report->annual_report": 8,
+   "earnings_release->earnings_release": 12,
+   "financial_data->financial_data": 4,
+   "investigation_memo->investigation_memo": 5
+  },
+  "centroid_only_accuracy": 0.931
+ },
+ "dedup": {
+  "replace_1pct": {
+   "minhash_recall": 1.0,
+   "exact_hash_recall": 0.0,
+   "ms_per_query": 36.5
+  },
+  "replace_5pct": {
+   "minhash_recall": 0.0,
+   "exact_hash_recall": 0.0,
+   "ms_per_query": 37.3
+  },
+  "replace_10pct": {
+   "minhash_recall": 0.0,
+   "exact_hash_recall": 0.0,
+   "ms_per_query": 39.1
+  },
+  "replace_20pct": {
+   "minhash_recall": 0.0,
+   "exact_hash_recall": 0.0,
+   "ms_per_query": 40.1
+  },
+  "replace_40pct": {
+   "minhash_recall": 0.0,
+   "exact_hash_recall": 0.0,
+   "ms_per_query": 111.8
+  },
+  "false_positive_pairs_among_distinct_docs": 0,
+  "jaccard_distinct_docs": {
+   "max": 0.594,
+   "p99": 0.508
+  },
+  "jaccard_by_perturbation": {
+   "1pct": 0.894,
+   "2pct": 0.816,
+   "5pct": 0.628,
+   "10pct": 0.409,
+   "20pct": 0.213
+  },
+  "corpus_near_duplicates_found": {
+   "MSFT_investigation_memo_reissued.pdf": [
+    [
+     "9d687aee36c3",
+     0.891
+    ]
+   ]
+  }
+ },
+ "relations": {
+  "planted": 6,
+  "recovered": 6,
+  "recall": 1.0,
+  "total_edges": 11,
+  "missed": [],
+  "edge_types": {
+   "partner": 3,
+   "customer": 1,
+   "supplier": 3,
+   "invested_in": 2,
+   "acquired": 2
+  },
+  "sample_extracted_edges_for_manual_precision_check": [
+   [
+    "Activision Blizzard",
+    "partner",
+    "OpenAI"
+   ],
+   [
+    "Apple Inc.",
+    "supplier",
+    "Taiwan Semiconductor Manufacturing Company"
+   ],
+   [
+    "Microsoft Corporation",
+    "acquired",
+    "Activision Blizzard"
+   ],
+   [
+    "Microsoft Corporation",
+    "invested_in",
+    "OpenAI"
+   ],
+   [
+    "Microsoft Corporation",
+    "partner",
+    "OpenAI"
+   ],
+   [
+    "NVIDIA Corporation",
+    "acquired",
+    "Hugging Face"
+   ],
+   [
+    "NVIDIA Corporation",
+    "customer",
+    "Microsoft Corporation"
+   ],
+   [
+    "NVIDIA Corporation",
+    "invested_in",
+    "Intel Corporation"
+   ],
+   [
+    "NVIDIA Corporation",
+    "partner",
+    "Foxconn"
+   ],
+   [
+    "NVIDIA Corporation",
+    "supplier",
+    "Taiwan Semiconductor Manufacturing Company"
+   ],
+   [
+    "Tesla, Inc.",
+    "supplier",
+    "Panasonic"
+   ]
+  ]
+ },
+ "incremental": {
+  "add_one_document_s": 1.98,
+  "result_status": "exact_duplicate",
+  "near_duplicates": null,
+  "note": "compare with full build time printed by build_index.py"
+ }
+}

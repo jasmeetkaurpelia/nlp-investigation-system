@@ -101,8 +101,10 @@ def main():
                             "edge_types": dict(Counter(r for _, r, _ in edges))}
         out["relations"]["sample_extracted_edges_for_manual_precision_check"] = sorted(map(list, edges))[:40]
     # incremental ingestion
-    newdoc = files[0]
-    raw = newdoc.read_bytes() + b"\n<!-- incremental test copy -->"
+    newdoc = next(p for p in files if p.suffix == ".htm")
+    # genuinely NEW content (an HTML comment would be stripped by the parser -> exact duplicate, which the
+    # dedup correctly rejects); here one new paragraph is appended so the document is new but near-duplicate
+    raw = newdoc.read_bytes() + b"<p>Incremental ingestion test: this paragraph was appended to create a new document version.</p>"
     t0 = time.perf_counter()
     r = kb.add_file(newdoc, raw=raw, name="incremental_test_" + newdoc.name)
     out["incremental"] = {"add_one_document_s": round(time.perf_counter() - t0, 2), "result_status": r["status"],

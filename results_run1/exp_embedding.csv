@@ -1,0 +1,5 @@
+model,dim,params_M,encode_s_per_1k_chunks,dense_evrecall@10,dense_mrr,dense_query_ms,auto_evrecall@10,auto_mrr
+lsa,256,0,0.86,0.5346,0.5232,5.5,0.7305,0.6329
+all-MiniLM-L6-v2,384,22.7,12.45,0.6433,0.7159,6.5,0.7406,0.6954
+bge-small-en-v1.5,384,33.4,52.49,0.6459,0.8027,13.2,0.7463,0.7396
+all-mpnet-base-v2,768,109.5,176.59,0.5717,0.6344,23.95,0.7831,0.8051

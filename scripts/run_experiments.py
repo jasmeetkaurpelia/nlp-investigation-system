@@ -88,6 +88,7 @@ def retrieval_scores(inv, strategy, k=10):
 
 def answer_accuracy(inv, use_llm=False, subset=None, **kw):
     qs = subset or Q
+    inv.strict_llm = use_llm  # a quota error aborts the experiment instead of silently using extractive answers
     acc, lat, ptoks = [], [], []
     for q in qs:
         t0 = time.perf_counter()
@@ -219,7 +220,7 @@ def llm_subset():
 
 def exp_context(cfg, args):
     rows = []
-    sub = llm_subset()[: (20 if args.quick else None)]
+    sub = llm_subset()[: (15 if args.quick else None)]
     for n in (2, 4, 8, 12):
         c = copy.deepcopy(cfg)
         c["llm"]["max_context_chunks"] = n
@@ -233,7 +234,7 @@ def exp_context(cfg, args):
 
 def exp_llm(cfg, args):
     rows = []
-    sub = llm_subset()[: (25 if args.quick else None)]
+    sub = llm_subset()[: (20 if args.quick else None)]
     inv = Investigator(cfg, use_llm=False)
     rows.append({"generator": "extractive (no LLM)", **answer_accuracy(inv, use_llm=False, subset=sub)})
     for model in ("openai/gpt-oss-20b", "openai/gpt-oss-120b"):
@@ -255,11 +256,18 @@ def main():
     cfg = load_config(args.config)
     Q = json.loads((ROOT / "eval" / "queries.json").read_text())
     exps = {"chunk": exp_chunk, "embedding": exp_embedding, "depth": exp_depth, "index": exp_index, "context": exp_context, "llm": exp_llm}
+    from invest.generation.llm import LLMQuotaExceeded
+
     for name, fn in exps.items():
         if args.which in (name, "all"):
             print(f"===== experiment: {name}")
             t0 = time.perf_counter()
-            fn(cfg, args)
+            try:
+                fn(cfg, args)
+            except LLMQuotaExceeded as e:
+                print(f"!!!!! {name} ABORTED: LLM daily quota exhausted ({str(e)[:120]}). Re-run later: "
+                      f"python scripts/run_experiments.py {name} --quick")
+                continue
             print(f"===== {name} done in {time.perf_counter() - t0:.0f}s")
 
 

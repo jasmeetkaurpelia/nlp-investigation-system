@@ -226,6 +226,7 @@ class Investigator:
         unknown = [e for e in plan.entities if e not in companies and e not in self.kb.graph.g]
         lookup_plan = any(sq.purpose == "lookup" and sq.metric for sq in plan.sub_queries)
         rounds, verdicts, gen, computed, report_c = 0, [], {}, [], {}
+        llm_failed = None
         max_rounds = self.cfg["verification"]["max_rounds"] if verify else 0
         while True:
             computed = self._compute(plan, resolved)
@@ -252,8 +253,13 @@ class Investigator:
                 try:
                     gen = generate_llm(self.llm, query, ctx, computed, note)
                 except Exception as e:
+                    from .generation.llm import LLMQuotaExceeded
+
+                    if isinstance(e, LLMQuotaExceeded) and getattr(self, "strict_llm", False):
+                        raise  # experiments must not silently fall back to extractive answers
                     gen = None
                     trace.append({"llm_error": str(e)[:200]})
+                    llm_failed = str(e)[:200]
             if gen is None:
                 gen = generate_extractive(query, ctx, resolved + self._relation_facts(plan, query, evidence, c2e), computed,
                                           report_c.get("conflicts", []), c2e, allow_sentences=not lookup_plan)
@@ -357,4 +363,5 @@ class Investigator:
                 "resolved": [{k: v for k, v in r.items() if k != "claim"} | ({"claim_text": r["claim"]["text"]} if r.get("claim") else {})
                              for r in resolved],
                 "computed": computed, "verification": verdicts, "report": report, "evidence": evidence,
-                "context_ids": ctx_ids, "trace": trace, "rounds": rounds, "llm": gen.get("llm"), "timings": timings}
+                "context_ids": ctx_ids, "trace": trace, "rounds": rounds,
+                "llm": gen.get("llm") or ({"error": llm_failed} if llm_failed else None), "timings": timings}

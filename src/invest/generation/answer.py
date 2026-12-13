@@ -24,11 +24,35 @@ Reply with JSON only:
  "missing": ["<information that would be needed but is not in the evidence>"]}"""
 
 
-def evidence_block(evidence: list[dict], max_words: int = 170) -> str:
+def _focus(text: str, query: str, max_words: int) -> str:
+    """Query-focused excerpt: keep the sentences that overlap most with the question (in original order)
+    until `max_words` is reached. Chunks can be longer than the prompt budget per chunk, and the relevant
+    fact is not necessarily at the start of the chunk."""
+    sents = split_sentences(text)
+    if sum(len(s.split()) for s in sents) <= max_words:
+        return " ".join(sents)
+    q = set(tokenize(query))
+    order = sorted(range(len(sents)), key=lambda i: -len(q & set(tokenize(sents[i]))))
+    keep, n = set(), 0
+    for i in order:
+        w = len(sents[i].split())
+        if n + w > max_words and keep:
+            continue
+        keep.add(i)
+        n += w
+        if n >= max_words:
+            break
+    out, prev = [], -2
+    for i in sorted(keep):
+        out.append(("... " if i != prev + 1 else "") + sents[i])
+        prev = i
+    return " ".join(out)
+
+
+def evidence_block(evidence: list[dict], query: str = "", max_words: int = 170) -> str:
     lines = []
     for e in evidence:
-        words = e["text"].split()
-        txt = " ".join(words[:max_words]) + (" ..." if len(words) > max_words else "")
+        txt = _focus(e["text"], query, max_words)
         src = f"{e['file_name']}" + (f", {e['section']}" if e.get("section") else "") + (f", p.{e['page']}" if e.get("page") else "")
         lines.append(f"[{e['eid']}] ({e['doc_type']}; {src})\n{txt}")
     return "\n\n".join(lines)
@@ -53,7 +77,7 @@ def parse_json(text: str) -> dict:
 
 
 def generate_llm(llm, query: str, evidence: list[dict], computed: list[dict], conflicts_note: str = "") -> dict:
-    user = f"Question: {query}\n\nEvidence:\n{evidence_block(evidence)}"
+    user = f"Question: {query}\n\nEvidence:\n{evidence_block(evidence, query)}"
     if computed:
         user += f"\n\nComputed results:\n{computed_block(computed)}"
     if conflicts_note:

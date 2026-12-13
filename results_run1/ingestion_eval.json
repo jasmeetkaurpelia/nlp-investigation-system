@@ -1,0 +1,285 @@
+{
+ "classification": {
+  "n": 29,
+  "accuracy": 1.0,
+  "by_method": {
+   "rule": 29
+  },
+  "confusion": {
+   "annual_report->annual_report": 8,
+   "earnings_release->earnings_release": 12,
+   "financial_data->financial_data": 4,
+   "investigation_memo->investigation_memo": 5
+  },
+  "centroid_only_accuracy": 0.931
+ },
+ "dedup": {
+  "replace_1pct": {
+   "minhash_recall": 1.0,
+   "exact_hash_recall": 0.0,
+   "ms_per_query": 35.8
+  },
+  "replace_5pct": {
+   "minhash_recall": 0.0,
+   "exact_hash_recall": 0.0,
+   "ms_per_query": 36.5
+  },
+  "replace_10pct": {
+   "minhash_recall": 0.0,
+   "exact_hash_recall": 0.0,
+   "ms_per_query": 37.2
+  },
+  "replace_20pct": {
+   "minhash_recall": 0.0,
+   "exact_hash_recall": 0.0,
+   "ms_per_query": 38.9
+  },
+  "replace_40pct": {
+   "minhash_recall": 0.0,
+   "exact_hash_recall": 0.0,
+   "ms_per_query": 40.3
+  },
+  "false_positive_pairs_among_distinct_docs": 0,
+  "jaccard_distinct_docs": {
+   "max": 0.594,
+   "p99": 0.508
+  },
+  "jaccard_by_perturbation": {
+   "1pct": 0.894,
+   "2pct": 0.816,
+   "5pct": 0.628,
+   "10pct": 0.409,
+   "20pct": 0.213
+  },
+  "corpus_near_duplicates_found": {
+   "MSFT_investigation_memo_reissued.pdf": [
+    [
+     "9d687aee36c3",
+     0.891
+    ]
+   ]
+  }
+ },
+ "relations": {
+  "planted": 6,
+  "recovered": 6,
+  "recall": 1.0,
+  "total_edges": 54,
+  "missed": [],
+  "edge_types": {
+   "partner": 8,
+   "supplier": 15,
+   "customer": 23,
+   "acquired": 5,
+   "invested_in": 3
+  },
+  "sample_extracted_edges_for_manual_precision_check": [
+   [
+    "ASP",
+    "customer",
+    "Energy Generation and Storage"
+   ],
+   [
+    "Activision Blizzard",
+    "partner",
+    "OpenAI"
+   ],
+   [
+    "Apple Inc.",
+    "supplier",
+    "Segment Information and Geographic Data"
+   ],
+   [
+    "Apple Inc.",
+    "supplier",
+    "Taiwan Semiconductor Manufacturing Company"
+   ],
+   [
+    "Apple Inc.",
+    "supplier",
+    "the Audit and Finance Committee"
+   ],
+   [
+    "Cortex",
+    "partner",
+    "Samsung"
+   ],
+   [
+    "Digital",
+    "customer",
+    "Inventory"
+   ],
+   [
+    "EPS",
+    "invested_in",
+    "OpenAI"
+   ],
+   [
+    "ESPP",
+    "customer",
+    "NVIDIA Corporation"
+   ],
+   [
+    "ESPP",
+    "customer",
+    "Tesla, Inc."
+   ],
+   [
+    "FSD",
+    "customer",
+    "Contracts with Customers"
+   ],
+   [
+    "FSD",
+    "customer",
+    "Tesla, Inc."
+   ],
+   [
+    "GFN",
+    "supplier",
+    "NVIDIA Corporation"
+   ],
+   [
+    "Lenovo",
+    "supplier",
+    "Microsoft Corporation"
+   ],
+   [
+    "Microsoft Corporation",
+    "acquired",
+    "Activision Blizzard"
+   ],
+   [
+    "Microsoft Corporation",
+    "customer",
+    "Office"
+   ],
+   [
+    "Microsoft Corporation",
+    "customer",
+    "Xbox"
+   ],
+   [
+    "Microsoft Corporation",
+    "invested_in",
+    "OpenAI"
+   ],
+   [
+    "Microsoft Corporation",
+    "partner",
+    "OpenAI"
+   ],
+   [
+    "Mobile Service",
+    "customer",
+    "Tesla, Inc."
+   ],
+   [
+    "NHTSA",
+    "customer",
+    "Robotaxi"
+   ],
+   [
+    "NVIDIA Corporation",
+    "acquired",
+    "Hugging Face"
+   ],
+   [
+    "NVIDIA Corporation",
+    "acquired",
+    "Mellanox"
+   ],
+   [
+    "NVIDIA Corporation",
+    "customer",
+    "Microsoft Corporation"
+   ],
+   [
+    "NVIDIA Corporation",
+    "customer",
+    "the Share Purchase Agreement whereby NVIDIA"
+   ],
+   [
+    "NVIDIA Corporation",
+    "partner",
+    "Foxconn"
+   ],
+   [
+    "NVIDIA Corporation",
+    "supplier",
+    "Hugging Face"
+   ],
+   [
+    "NVIDIA Corporation",
+    "supplier",
+    "ISO 27001"
+   ],
+   [
+    "NVIDIA Corporation",
+    "supplier",
+    "Taiwan Semiconductor Manufacturing Company"
+   ],
+   [
+    "NVIDIA Corporation",
+    "supplier",
+    "the International Organization for Standardization"
+   ],
+   [
+    "NVIDIA Corporation",
+    "supplier",
+    "the Securities and Exchange Commission"
+   ],
+   [
+    "Novem",
+    "customer",
+    "Apple Inc."
+   ],
+   [
+    "OpenShell",
+    "supplier",
+    "NVIDIA Corporation"
+   ],
+   [
+    "SK Hynix Inc",
+    "customer",
+    "NVIDIA Corporation"
+   ],
+   [
+    "Samsung",
+    "supplier",
+    "Cortex 2"
+   ],
+   [
+    "Siri \u00ae AI",
+    "customer",
+    "Apple Inc."
+   ],
+   [
+    "Solar Roof and/or Powerwall",
+    "customer",
+    "Tesla, Inc."
+   ],
+   [
+    "Standing General Order",
+    "customer",
+    "NHTSA"
+   ],
+   [
+    "Tesla, Inc.",
+    "acquired",
+    "Series E Preferred Stock of xAI"
+   ],
+   [
+    "Tesla, Inc.",
+    "customer",
+    "Supercharger for Business"
+   ]
+  ]
+ },
+ "incremental": {
+  "add_one_document_s": 0.26,
+  "result_status": "exact_duplicate",
+  "near_duplicates": null,
+  "note": "compare with full build time printed by build_index.py"
+ }
+}
