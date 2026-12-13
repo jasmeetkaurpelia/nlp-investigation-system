@@ -1,0 +1,2192 @@
+[
+ {
+  "id": "Q01",
+  "query": "What was Apple's total revenue in fiscal 2026?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "Apple Inc. reported total revenue of $478,834 million for fiscal 2026.",
+  "answer_value": 478834000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_xbrl_facts",
+    "contains": [
+     "$478,834",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2026-09-26",
+    "contains": [
+     "478,834"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_8-K_2026-11-02_ex99",
+    "contains": [
+     "478,834"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0000320193-26-000026",
+   "text_match": [
+    "AAPL_10-K_2026-09-26.htm",
+    "AAPL_8-K_2026-11-02_ex99.htm"
+   ]
+  },
+  "entity": "Apple Inc.",
+  "metric": "revenue",
+  "year": 2026
+ },
+ {
+  "id": "Q02",
+  "query": "What net income did Apple report for fiscal 2026?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "Apple Inc. reported net income of $132,175 million for fiscal 2026.",
+  "answer_value": 132175000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_xbrl_facts",
+    "contains": [
+     "$132,175",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2026-09-26",
+    "contains": [
+     "132,175"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_8-K_2026-11-02_ex99",
+    "contains": [
+     "132,175"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0000320193-26-000026",
+   "text_match": [
+    "AAPL_10-K_2026-09-26.htm",
+    "AAPL_8-K_2026-11-02_ex99.htm"
+   ]
+  },
+  "entity": "Apple Inc.",
+  "metric": "net_income",
+  "year": 2026
+ },
+ {
+  "id": "Q03",
+  "query": "What were Apple's diluted earnings per share for fiscal 2026?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "Apple Inc. reported diluted earnings per share of $8.98 for fiscal 2026.",
+  "answer_value": 8.98,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_xbrl_facts",
+    "contains": [
+     "$8.98",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2026-09-26",
+    "contains": [
+     "8.98"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_8-K_2026-11-02_ex99",
+    "contains": [
+     "8.98"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0000320193-26-000026",
+   "text_match": [
+    "AAPL_10-K_2026-09-26.htm",
+    "AAPL_8-K_2026-11-02_ex99.htm"
+   ]
+  },
+  "entity": "Apple Inc.",
+  "metric": "eps_diluted",
+  "year": 2026
+ },
+ {
+  "id": "Q04",
+  "query": "What was Apple's operating income in fiscal 2025?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "Apple Inc. reported operating income of $133,050 million for fiscal 2025.",
+  "answer_value": 133050000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_xbrl_facts",
+    "contains": [
+     "$133,050",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2025-09-27",
+    "contains": [
+     "133,050"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2026-09-26",
+    "contains": [
+     "133,050"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_8-K_2026-11-02_ex99",
+    "contains": [
+     "133,050"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0000320193-26-000026",
+   "text_match": [
+    "AAPL_10-K_2025-09-27.htm",
+    "AAPL_10-K_2026-09-26.htm",
+    "AAPL_8-K_2026-11-02_ex99.htm"
+   ]
+  },
+  "entity": "Apple Inc.",
+  "metric": "operating_income",
+  "year": 2025
+ },
+ {
+  "id": "Q05",
+  "query": "How much revenue did Microsoft report for fiscal year 2026?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "Microsoft Corporation reported total revenue of $331,839 million for fiscal 2026.",
+  "answer_value": 331839000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_xbrl_facts",
+    "contains": [
+     "$331,839",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2026-06-30",
+    "contains": [
+     "331,839"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_8-K_2026-07-29_ex99",
+    "contains": [
+     "331,839"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0001193125-26-323660",
+   "text_match": [
+    "MSFT_10-K_2026-06-30.htm",
+    "MSFT_8-K_2026-07-29_ex99.htm"
+   ]
+  },
+  "entity": "Microsoft Corporation",
+  "metric": "revenue",
+  "year": 2026
+ },
+ {
+  "id": "Q06",
+  "query": "How much did Microsoft earn (net income) in fiscal year 2026?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "Microsoft Corporation reported net income of $133,749 million for fiscal 2026.",
+  "answer_value": 133749000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_xbrl_facts",
+    "contains": [
+     "$133,749",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2026-06-30",
+    "contains": [
+     "133,749"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_8-K_2026-07-29_ex99",
+    "contains": [
+     "133,749"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0001193125-26-323660",
+   "text_match": [
+    "MSFT_10-K_2026-06-30.htm",
+    "MSFT_8-K_2026-07-29_ex99.htm"
+   ]
+  },
+  "entity": "Microsoft Corporation",
+  "metric": "net_income",
+  "year": 2026
+ },
+ {
+  "id": "Q07",
+  "query": "What were Microsoft's diluted earnings per share for fiscal 2026?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "Microsoft Corporation reported diluted earnings per share of $17.95 for fiscal 2026.",
+  "answer_value": 17.95,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_xbrl_facts",
+    "contains": [
+     "$17.95",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2026-06-30",
+    "contains": [
+     "17.95"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_8-K_2026-07-29_ex99",
+    "contains": [
+     "17.95"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0001193125-26-323660",
+   "text_match": [
+    "MSFT_10-K_2026-06-30.htm",
+    "MSFT_8-K_2026-07-29_ex99.htm"
+   ]
+  },
+  "entity": "Microsoft Corporation",
+  "metric": "eps_diluted",
+  "year": 2026
+ },
+ {
+  "id": "Q08",
+  "query": "What was Microsoft's operating income in fiscal 2025?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "Microsoft Corporation reported operating income of $128,528 million for fiscal 2025.",
+  "answer_value": 128528000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_xbrl_facts",
+    "contains": [
+     "$128,528",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2025-06-30",
+    "contains": [
+     "128,528"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2026-06-30",
+    "contains": [
+     "128,528"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_8-K_2026-07-29_ex99",
+    "contains": [
+     "128,528"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0001193125-26-323660",
+   "text_match": [
+    "MSFT_10-K_2025-06-30.htm",
+    "MSFT_10-K_2026-06-30.htm",
+    "MSFT_8-K_2026-07-29_ex99.htm"
+   ]
+  },
+  "entity": "Microsoft Corporation",
+  "metric": "operating_income",
+  "year": 2025
+ },
+ {
+  "id": "Q09",
+  "query": "What was NVIDIA's total revenue in fiscal 2026?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "NVIDIA Corporation reported total revenue of $215,938 million for fiscal 2026.",
+  "answer_value": 215938000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "NVDA_xbrl_facts",
+    "contains": [
+     "$215,938",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2026-01-25",
+    "contains": [
+     "215,938"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0001045810-26-000021",
+   "text_match": [
+    "NVDA_10-K_2026-01-25.htm"
+   ]
+  },
+  "entity": "NVIDIA Corporation",
+  "metric": "revenue",
+  "year": 2026
+ },
+ {
+  "id": "Q10",
+  "query": "What net income did NVIDIA report for fiscal 2026?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "NVIDIA Corporation reported net income of $120,067 million for fiscal 2026.",
+  "answer_value": 120067000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "NVDA_xbrl_facts",
+    "contains": [
+     "$120,067",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2026-01-25",
+    "contains": [
+     "120,067"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0001045810-26-000021",
+   "text_match": [
+    "NVDA_10-K_2026-01-25.htm"
+   ]
+  },
+  "entity": "NVIDIA Corporation",
+  "metric": "net_income",
+  "year": 2026
+ },
+ {
+  "id": "Q11",
+  "query": "What were NVIDIA's diluted earnings per share for fiscal 2026?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "NVIDIA Corporation reported diluted earnings per share of $4.90 for fiscal 2026.",
+  "answer_value": 4.9,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "NVDA_xbrl_facts",
+    "contains": [
+     "$4.90",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2026-01-25",
+    "contains": [
+     "4.90"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0001045810-26-000021",
+   "text_match": [
+    "NVDA_10-K_2026-01-25.htm"
+   ]
+  },
+  "entity": "NVIDIA Corporation",
+  "metric": "eps_diluted",
+  "year": 2026
+ },
+ {
+  "id": "Q12",
+  "query": "What was NVIDIA's operating income in fiscal 2025?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "NVIDIA Corporation reported operating income of $81,453 million for fiscal 2025.",
+  "answer_value": 81453000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "NVDA_xbrl_facts",
+    "contains": [
+     "$81,453",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2025-01-26",
+    "contains": [
+     "81,453"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2026-01-25",
+    "contains": [
+     "81,453"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0001045810-26-000021",
+   "text_match": [
+    "NVDA_10-K_2025-01-26.htm",
+    "NVDA_10-K_2026-01-25.htm"
+   ]
+  },
+  "entity": "NVIDIA Corporation",
+  "metric": "operating_income",
+  "year": 2025
+ },
+ {
+  "id": "Q13",
+  "query": "How much revenue did Tesla report for fiscal year 2025?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "Tesla, Inc. reported total revenue of $94,827 million for fiscal 2025.",
+  "answer_value": 94827000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "TSLA_xbrl_facts",
+    "contains": [
+     "$94,827",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_10-K_2025-12-31",
+    "contains": [
+     "94,827"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0001628280-26-003952",
+   "text_match": [
+    "TSLA_10-K_2025-12-31.htm"
+   ]
+  },
+  "entity": "Tesla, Inc.",
+  "metric": "revenue",
+  "year": 2025
+ },
+ {
+  "id": "Q14",
+  "query": "How much did Tesla earn (net income) in fiscal year 2025?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "Tesla, Inc. reported net income of $3,794 million for fiscal 2025.",
+  "answer_value": 3794000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "TSLA_xbrl_facts",
+    "contains": [
+     "$3,794",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_10-K_2025-12-31",
+    "contains": [
+     "3,794"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_8-K_2026-07-22_ex99",
+    "contains": [
+     "3,794"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_8-K_2026-10-21_ex99",
+    "contains": [
+     "3,794"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0001628280-26-003952",
+   "text_match": [
+    "TSLA_10-K_2025-12-31.htm",
+    "TSLA_8-K_2026-07-22_ex99.htm",
+    "TSLA_8-K_2026-10-21_ex99.htm"
+   ]
+  },
+  "entity": "Tesla, Inc.",
+  "metric": "net_income",
+  "year": 2025
+ },
+ {
+  "id": "Q15",
+  "query": "What were Tesla's diluted earnings per share for fiscal 2025?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "Tesla, Inc. reported diluted earnings per share of $1.08 for fiscal 2025.",
+  "answer_value": 1.08,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "TSLA_xbrl_facts",
+    "contains": [
+     "$1.08",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_10-K_2025-12-31",
+    "contains": [
+     "1.08"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0001628280-26-003952",
+   "text_match": [
+    "TSLA_10-K_2025-12-31.htm"
+   ]
+  },
+  "entity": "Tesla, Inc.",
+  "metric": "eps_diluted",
+  "year": 2025
+ },
+ {
+  "id": "Q16",
+  "query": "What was Tesla's operating income in fiscal 2024?",
+  "intent": "lookup",
+  "type": "lookup",
+  "answer": "Tesla, Inc. reported operating income of $7,076 million for fiscal 2024.",
+  "answer_value": 7076000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "TSLA_xbrl_facts",
+    "contains": [
+     "$7,076",
+     "fiscal year 2024"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_10-K_2024-12-31",
+    "contains": [
+     "7,076"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_10-K_2025-12-31",
+    "contains": [
+     "7,076"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "XBRL companyfacts",
+   "accession": "0001628280-26-003952",
+   "text_match": [
+    "TSLA_10-K_2024-12-31.htm",
+    "TSLA_10-K_2025-12-31.htm"
+   ]
+  },
+  "entity": "Tesla, Inc.",
+  "metric": "operating_income",
+  "year": 2024
+ },
+ {
+  "id": "Q17",
+  "query": "How did Apple's total revenue change from fiscal 2025 to fiscal 2026?",
+  "intent": "temporal",
+  "type": "temporal_multi_step",
+  "answer": "Total revenue went from $416,161 million (FY2025) to $478,834 million (FY2026), +15.1%.",
+  "answer_value": 15.1,
+  "answer_type": "percent",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_xbrl_facts",
+    "contains": [
+     "$416,161",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2025-09-27",
+    "contains": [
+     "416,161"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2026-09-26",
+    "contains": [
+     "416,161"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_8-K_2026-11-02_ex99",
+    "contains": [
+     "416,161"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_xbrl_facts",
+    "contains": [
+     "$478,834",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2026-09-26",
+    "contains": [
+     "478,834"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_8-K_2026-11-02_ex99",
+    "contains": [
+     "478,834"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "computed from XBRL",
+   "text_match": [
+    "AAPL_10-K_2026-09-26.htm",
+    "AAPL_8-K_2026-11-02_ex99.htm"
+   ]
+  },
+  "entity": "Apple Inc.",
+  "metric": "revenue",
+  "years": [
+   2025,
+   2026
+  ]
+ },
+ {
+  "id": "Q18",
+  "query": "How did Microsoft's net income change from fiscal 2025 to fiscal 2026?",
+  "intent": "temporal",
+  "type": "temporal_multi_step",
+  "answer": "Net income went from $101,832 million (FY2025) to $133,749 million (FY2026), +31.3%.",
+  "answer_value": 31.3,
+  "answer_type": "percent",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_xbrl_facts",
+    "contains": [
+     "$101,832",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2025-06-30",
+    "contains": [
+     "101,832"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2026-06-30",
+    "contains": [
+     "101,832"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_8-K_2026-07-29_ex99",
+    "contains": [
+     "101,832"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_xbrl_facts",
+    "contains": [
+     "$133,749",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2026-06-30",
+    "contains": [
+     "133,749"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_8-K_2026-07-29_ex99",
+    "contains": [
+     "133,749"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "computed from XBRL",
+   "text_match": [
+    "MSFT_10-K_2026-06-30.htm",
+    "MSFT_8-K_2026-07-29_ex99.htm"
+   ]
+  },
+  "entity": "Microsoft Corporation",
+  "metric": "net_income",
+  "years": [
+   2025,
+   2026
+  ]
+ },
+ {
+  "id": "Q19",
+  "query": "How did NVIDIA's total revenue change from fiscal 2025 to fiscal 2026?",
+  "intent": "temporal",
+  "type": "temporal_multi_step",
+  "answer": "Total revenue went from $130,497 million (FY2025) to $215,938 million (FY2026), +65.5%.",
+  "answer_value": 65.5,
+  "answer_type": "percent",
+  "evidence": [
+   {
+    "file_prefix": "NVDA_xbrl_facts",
+    "contains": [
+     "$130,497",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2025-01-26",
+    "contains": [
+     "130,497"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2026-01-25",
+    "contains": [
+     "130,497"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_xbrl_facts",
+    "contains": [
+     "$215,938",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2026-01-25",
+    "contains": [
+     "215,938"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "computed from XBRL",
+   "text_match": [
+    "NVDA_10-K_2026-01-25.htm"
+   ]
+  },
+  "entity": "NVIDIA Corporation",
+  "metric": "revenue",
+  "years": [
+   2025,
+   2026
+  ]
+ },
+ {
+  "id": "Q20",
+  "query": "How did Tesla's net income change from fiscal 2024 to fiscal 2025?",
+  "intent": "temporal",
+  "type": "temporal_multi_step",
+  "answer": "Net income went from $7,091 million (FY2024) to $3,794 million (FY2025), -46.5%.",
+  "answer_value": -46.5,
+  "answer_type": "percent",
+  "evidence": [
+   {
+    "file_prefix": "TSLA_xbrl_facts",
+    "contains": [
+     "$7,091",
+     "fiscal year 2024"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_10-K_2024-12-31",
+    "contains": [
+     "7,091"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_10-K_2025-12-31",
+    "contains": [
+     "7,091"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_8-K_2026-07-22_ex99",
+    "contains": [
+     "7,091"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_8-K_2026-10-21_ex99",
+    "contains": [
+     "7,091"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_xbrl_facts",
+    "contains": [
+     "$3,794",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_10-K_2025-12-31",
+    "contains": [
+     "3,794"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_8-K_2026-07-22_ex99",
+    "contains": [
+     "3,794"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_8-K_2026-10-21_ex99",
+    "contains": [
+     "3,794"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "computed from XBRL",
+   "text_match": [
+    "TSLA_10-K_2025-12-31.htm",
+    "TSLA_8-K_2026-07-22_ex99.htm",
+    "TSLA_8-K_2026-10-21_ex99.htm"
+   ]
+  },
+  "entity": "Tesla, Inc.",
+  "metric": "net_income",
+  "years": [
+   2024,
+   2025
+  ]
+ },
+ {
+  "id": "Q21",
+  "query": "When did Microsoft complete its acquisition of Activision Blizzard?",
+  "intent": "temporal",
+  "type": "temporal_event",
+  "answer": "Microsoft completed the acquisition of Activision Blizzard in October 2023 (October 13, 2023).",
+  "answer_value": "October 2023",
+  "answer_type": "text",
+  "evidence": [
+   {
+    "file_prefix": "MSFT",
+    "contains": [
+     "Activision"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "memo + 10-K text; public record (Microsoft press release 13 Oct 2023)"
+  },
+  "keywords": [
+   "October",
+   "2023"
+  ]
+ },
+ {
+  "id": "Q22",
+  "query": "Which company had higher total revenue in fiscal 2026, Apple or Microsoft?",
+  "intent": "multi_hop",
+  "type": "multi_hop_compare",
+  "answer": "Apple Inc. (Apple: $478,834 million, Microsoft: $331,839 million).",
+  "answer_value": "Apple Inc.",
+  "answer_type": "entity",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_xbrl_facts",
+    "contains": [
+     "$478,834",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2026-09-26",
+    "contains": [
+     "478,834"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_8-K_2026-11-02_ex99",
+    "contains": [
+     "478,834"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_xbrl_facts",
+    "contains": [
+     "$331,839",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2026-06-30",
+    "contains": [
+     "331,839"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_8-K_2026-07-29_ex99",
+    "contains": [
+     "331,839"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "computed from XBRL"
+  },
+  "entities": [
+   "Apple Inc.",
+   "Microsoft Corporation"
+  ],
+  "year": 2026,
+  "n_hops": 2
+ },
+ {
+  "id": "Q23",
+  "query": "Which company had higher net income in fiscal 2025, NVIDIA or Tesla?",
+  "intent": "multi_hop",
+  "type": "multi_hop_compare",
+  "answer": "NVIDIA Corporation (NVIDIA: $72,880 million, Tesla: $3,794 million).",
+  "answer_value": "NVIDIA Corporation",
+  "answer_type": "entity",
+  "evidence": [
+   {
+    "file_prefix": "NVDA_xbrl_facts",
+    "contains": [
+     "$72,880",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2025-01-26",
+    "contains": [
+     "72,880"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2026-01-25",
+    "contains": [
+     "72,880"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_xbrl_facts",
+    "contains": [
+     "$3,794",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_10-K_2025-12-31",
+    "contains": [
+     "3,794"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_8-K_2026-07-22_ex99",
+    "contains": [
+     "3,794"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_8-K_2026-10-21_ex99",
+    "contains": [
+     "3,794"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "computed from XBRL"
+  },
+  "entities": [
+   "NVIDIA Corporation",
+   "Tesla, Inc."
+  ],
+  "year": 2025,
+  "n_hops": 2
+ },
+ {
+  "id": "Q24",
+  "query": "Which company had higher operating income in fiscal 2026, Microsoft or NVIDIA?",
+  "intent": "multi_hop",
+  "type": "multi_hop_compare",
+  "answer": "Microsoft Corporation (Microsoft: $155,237 million, NVIDIA: $130,387 million).",
+  "answer_value": "Microsoft Corporation",
+  "answer_type": "entity",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_xbrl_facts",
+    "contains": [
+     "$155,237",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2026-06-30",
+    "contains": [
+     "155,237"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_8-K_2026-07-29_ex99",
+    "contains": [
+     "155,237"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_xbrl_facts",
+    "contains": [
+     "$130,387",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2026-01-25",
+    "contains": [
+     "130,387"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "computed from XBRL"
+  },
+  "entities": [
+   "Microsoft Corporation",
+   "NVIDIA Corporation"
+  ],
+  "year": 2026,
+  "n_hops": 2
+ },
+ {
+  "id": "Q25",
+  "query": "What was the difference between Apple's and Tesla's total revenue in fiscal 2025?",
+  "intent": "multi_hop",
+  "type": "multi_hop_difference",
+  "answer": "Difference $321,334 million.",
+  "answer_value": 321334000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_xbrl_facts",
+    "contains": [
+     "$416,161",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2025-09-27",
+    "contains": [
+     "416,161"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2026-09-26",
+    "contains": [
+     "416,161"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_8-K_2026-11-02_ex99",
+    "contains": [
+     "416,161"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_xbrl_facts",
+    "contains": [
+     "$94,827",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_10-K_2025-12-31",
+    "contains": [
+     "94,827"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "computed from XBRL"
+  },
+  "entities": [
+   "Apple Inc.",
+   "Tesla, Inc."
+  ],
+  "year": 2025,
+  "n_hops": 2
+ },
+ {
+  "id": "Q26",
+  "query": "What was the difference between Microsoft's and Apple's net income in fiscal 2026?",
+  "intent": "multi_hop",
+  "type": "multi_hop_difference",
+  "answer": "Difference $1,574 million.",
+  "answer_value": 1574000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_xbrl_facts",
+    "contains": [
+     "$133,749",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2026-06-30",
+    "contains": [
+     "133,749"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_8-K_2026-07-29_ex99",
+    "contains": [
+     "133,749"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_xbrl_facts",
+    "contains": [
+     "$132,175",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2026-09-26",
+    "contains": [
+     "132,175"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_8-K_2026-11-02_ex99",
+    "contains": [
+     "132,175"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "computed from XBRL"
+  },
+  "entities": [
+   "Microsoft Corporation",
+   "Apple Inc."
+  ],
+  "year": 2026,
+  "n_hops": 2
+ },
+ {
+  "id": "Q27",
+  "query": "What was the combined total revenue of NVIDIA and Microsoft in fiscal 2026?",
+  "intent": "multi_hop",
+  "type": "multi_hop_sum",
+  "answer": "$547,777 million.",
+  "answer_value": 547777000000.0,
+  "answer_type": "number",
+  "evidence": [
+   {
+    "file_prefix": "NVDA_xbrl_facts",
+    "contains": [
+     "$215,938",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2026-01-25",
+    "contains": [
+     "215,938"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_xbrl_facts",
+    "contains": [
+     "$331,839",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2026-06-30",
+    "contains": [
+     "331,839"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_8-K_2026-07-29_ex99",
+    "contains": [
+     "331,839"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "computed from XBRL"
+  },
+  "entities": [
+   "NVIDIA Corporation",
+   "Microsoft Corporation"
+  ],
+  "year": 2026,
+  "n_hops": 2
+ },
+ {
+  "id": "Q28",
+  "query": "Who had the better net margin in fiscal 2026, Apple or NVIDIA?",
+  "intent": "multi_hop",
+  "type": "multi_hop_ratio",
+  "answer": "NVIDIA Corporation (Apple: 27.6%, NVIDIA: 55.6%; net income / revenue, fiscal 2026).",
+  "answer_value": "NVIDIA Corporation",
+  "answer_type": "entity",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_xbrl_facts",
+    "contains": [
+     "$132,175",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2026-09-26",
+    "contains": [
+     "132,175"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_8-K_2026-11-02_ex99",
+    "contains": [
+     "132,175"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_xbrl_facts",
+    "contains": [
+     "$478,834",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_10-K_2026-09-26",
+    "contains": [
+     "478,834"
+    ]
+   },
+   {
+    "file_prefix": "AAPL_8-K_2026-11-02_ex99",
+    "contains": [
+     "478,834"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_xbrl_facts",
+    "contains": [
+     "$120,067",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2026-01-25",
+    "contains": [
+     "120,067"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_xbrl_facts",
+    "contains": [
+     "$215,938",
+     "fiscal year 2026"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_10-K_2026-01-25",
+    "contains": [
+     "215,938"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "computed from XBRL"
+  },
+  "entities": [
+   "Apple Inc.",
+   "NVIDIA Corporation"
+  ],
+  "year": 2026,
+  "n_hops": 4
+ },
+ {
+  "id": "Q29",
+  "query": "Who had the better net margin in fiscal 2025, Tesla or Microsoft?",
+  "intent": "multi_hop",
+  "type": "multi_hop_ratio",
+  "answer": "Microsoft Corporation (Tesla: 4.0%, Microsoft: 36.1%; net income / revenue, fiscal 2025).",
+  "answer_value": "Microsoft Corporation",
+  "answer_type": "entity",
+  "evidence": [
+   {
+    "file_prefix": "TSLA_xbrl_facts",
+    "contains": [
+     "$3,794",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_10-K_2025-12-31",
+    "contains": [
+     "3,794"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_8-K_2026-07-22_ex99",
+    "contains": [
+     "3,794"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_8-K_2026-10-21_ex99",
+    "contains": [
+     "3,794"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_xbrl_facts",
+    "contains": [
+     "$94,827",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "TSLA_10-K_2025-12-31",
+    "contains": [
+     "94,827"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_xbrl_facts",
+    "contains": [
+     "$101,832",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2025-06-30",
+    "contains": [
+     "101,832"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2026-06-30",
+    "contains": [
+     "101,832"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_8-K_2026-07-29_ex99",
+    "contains": [
+     "101,832"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_xbrl_facts",
+    "contains": [
+     "$281,724",
+     "fiscal year 2025"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2025-06-30",
+    "contains": [
+     "281,724"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_10-K_2026-06-30",
+    "contains": [
+     "281,724"
+    ]
+   },
+   {
+    "file_prefix": "MSFT_8-K_2026-07-29_ex99",
+    "contains": [
+     "281,724"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "computed from XBRL"
+  },
+  "entities": [
+   "Tesla, Inc.",
+   "Microsoft Corporation"
+  ],
+  "year": 2025,
+  "n_hops": 4
+ },
+ {
+  "id": "Q30",
+  "query": "Of the companies that rely on TSMC, which had the highest revenue in fiscal 2026?",
+  "intent": "multi_hop",
+  "type": "multi_hop_relation_then_lookup",
+  "answer": "Apple Inc. (Apple Inc.: $478,834 million, NVIDIA Corporation: $215,938 million)",
+  "answer_value": "Apple Inc.",
+  "answer_type": "entity",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_investigation_memo",
+    "contains": [
+     "Taiwan"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_investigation_memo",
+    "contains": [
+     "Taiwan"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "memo relations + XBRL"
+  },
+  "entities": [
+   "Apple Inc.",
+   "NVIDIA Corporation"
+  ],
+  "year": 2026,
+  "n_hops": 3
+ },
+ {
+  "id": "Q31",
+  "query": "Which companies in the corpus rely on TSMC?",
+  "intent": "relationship",
+  "type": "relationship",
+  "answer": "Apple Inc. relies on Taiwan Semiconductor Manufacturing Company (TSMC) as the foundry for its in-house designed processors.; NVIDIA Corporation relies on Taiwan Semiconductor Manufacturing Company (TSMC) to manufacture its GPUs.",
+  "answer_value": [
+   "Apple Inc.",
+   "NVIDIA Corporation"
+  ],
+  "answer_type": "entity_list",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_investigation_memo",
+    "contains": [
+     "Taiwan"
+    ]
+   },
+   {
+    "file_prefix": "NVDA_investigation_memo",
+    "contains": [
+     "Taiwan"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted relation in synthetic memo (public fact, see report)"
+  }
+ },
+ {
+  "id": "Q32",
+  "query": "What company did Microsoft acquire in 2023?",
+  "intent": "relationship",
+  "type": "relationship",
+  "answer": "Microsoft Corporation completed its acquisition of Activision Blizzard in October 2023.",
+  "answer_value": [
+   "Activision Blizzard"
+  ],
+  "answer_type": "entity_list",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_investigation_memo",
+    "contains": [
+     "Activision"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted relation in synthetic memo (public fact, see report)"
+  }
+ },
+ {
+  "id": "Q33",
+  "query": "Which AI company does Microsoft have a strategic partnership with?",
+  "intent": "relationship",
+  "type": "relationship",
+  "answer": "Microsoft Corporation maintains a strategic partnership with OpenAI and provides cloud infrastructure through Azure.",
+  "answer_value": [
+   "OpenAI"
+  ],
+  "answer_type": "entity_list",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_investigation_memo",
+    "contains": [
+     "OpenAI"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted relation in synthetic memo (public fact, see report)"
+  }
+ },
+ {
+  "id": "Q34",
+  "query": "Who supplies battery cells to Tesla?",
+  "intent": "relationship",
+  "type": "relationship",
+  "answer": "Tesla, Inc. sources lithium-ion battery cells from Panasonic, among other suppliers.",
+  "answer_value": [
+   "Panasonic"
+  ],
+  "answer_type": "entity_list",
+  "evidence": [
+   {
+    "file_prefix": "TSLA_investigation_memo",
+    "contains": [
+     "Panasonic"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted relation in synthetic memo (public fact, see report)"
+  }
+ },
+ {
+  "id": "Q35",
+  "query": "Which cloud company is described as a customer of NVIDIA?",
+  "intent": "relationship",
+  "type": "relationship",
+  "answer": "Microsoft Corporation is one of the large cloud customers purchasing NVIDIA Corporation data center GPUs.",
+  "answer_value": [
+   "Microsoft Corporation"
+  ],
+  "answer_type": "entity_list",
+  "evidence": [
+   {
+    "file_prefix": "NVDA_investigation_memo",
+    "contains": [
+     "Microsoft"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted relation in synthetic memo (public fact, see report)"
+  }
+ },
+ {
+  "id": "Q36",
+  "query": "The Apple investigation memo states total revenue of $478,834 million for fiscal 2026. Is this consistent with the SEC filings?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "Yes - consistent ($478,834 million).",
+  "answer_value": "supported",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_investigation_memo",
+    "contains": [
+     "478,834"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "Apple Inc.",
+  "metric": "revenue",
+  "year": 2026,
+  "statement_id": "AAPL-S1"
+ },
+ {
+  "id": "Q37",
+  "query": "Do the investigation memo and the SEC filings agree on Apple's net income for fiscal 2026?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "No - genuine contradiction: memo states $142,749 million, SEC data $132,175 million.",
+  "answer_value": "genuine_contradiction",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_investigation_memo",
+    "contains": [
+     "142,749"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "Apple Inc.",
+  "metric": "net_income",
+  "year": 2026,
+  "statement_id": "AAPL-S2"
+ },
+ {
+  "id": "Q38",
+  "query": "The Apple memo reports revenue of $416,161 million. Does this conflict with Apple's fiscal 2026 revenue?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "No - it is the fiscal 2025 figure (different reporting period).",
+  "answer_value": "period_difference",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_investigation_memo",
+    "contains": [
+     "416,161"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "Apple Inc.",
+  "metric": "revenue",
+  "year": 2026,
+  "statement_id": "AAPL-S3"
+ },
+ {
+  "id": "Q39",
+  "query": "The Apple memo gives a revenue figure of $277,724 million for fiscal 2026. Does it contradict the reported total revenue?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "No - it refers to a single segment (different scope), not total revenue.",
+  "answer_value": "scope_difference",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_investigation_memo",
+    "contains": [
+     "277,724"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "Apple Inc.",
+  "metric": "revenue",
+  "year": 2026,
+  "statement_id": "AAPL-S6"
+ },
+ {
+  "id": "Q40",
+  "query": "The Microsoft investigation memo states total revenue of $331,839 million for fiscal 2026. Is this consistent with the SEC filings?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "Yes - consistent ($331,839 million).",
+  "answer_value": "supported",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_investigation_memo",
+    "contains": [
+     "331,839"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "Microsoft Corporation",
+  "metric": "revenue",
+  "year": 2026,
+  "statement_id": "MSFT-S1"
+ },
+ {
+  "id": "Q41",
+  "query": "Do the investigation memo and the SEC filings agree on Microsoft's operating income for fiscal 2026?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "No - genuine contradiction: memo states $144,370 million, SEC data $155,237 million.",
+  "answer_value": "genuine_contradiction",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_investigation_memo",
+    "contains": [
+     "144,370"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "Microsoft Corporation",
+  "metric": "operating_income",
+  "year": 2026,
+  "statement_id": "MSFT-S2"
+ },
+ {
+  "id": "Q42",
+  "query": "The Microsoft memo reports revenue of $281,724 million. Does this conflict with Microsoft's fiscal 2026 revenue?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "No - it is the fiscal 2025 figure (different reporting period).",
+  "answer_value": "period_difference",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_investigation_memo",
+    "contains": [
+     "281,724"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "Microsoft Corporation",
+  "metric": "revenue",
+  "year": 2026,
+  "statement_id": "MSFT-S3"
+ },
+ {
+  "id": "Q43",
+  "query": "The Microsoft memo gives a revenue figure of $192,467 million for fiscal 2026. Does it contradict the reported total revenue?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "No - it refers to a single segment (different scope), not total revenue.",
+  "answer_value": "scope_difference",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_investigation_memo",
+    "contains": [
+     "192,467"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "Microsoft Corporation",
+  "metric": "revenue",
+  "year": 2026,
+  "statement_id": "MSFT-S6"
+ },
+ {
+  "id": "Q44",
+  "query": "The NVIDIA investigation memo states gross profit of $153,463 million for fiscal 2026. Is this consistent with the SEC filings?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "Yes - consistent ($153,463 million).",
+  "answer_value": "supported",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "NVDA_investigation_memo",
+    "contains": [
+     "153,463"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "NVIDIA Corporation",
+  "metric": "gross_profit",
+  "year": 2026,
+  "statement_id": "NVDA-S1"
+ },
+ {
+  "id": "Q45",
+  "query": "Do the investigation memo and the SEC filings agree on NVIDIA's total revenue for fiscal 2026?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "No - genuine contradiction: memo states $228,894 million, SEC data $215,938 million.",
+  "answer_value": "genuine_contradiction",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "NVDA_investigation_memo",
+    "contains": [
+     "228,894"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "NVIDIA Corporation",
+  "metric": "revenue",
+  "year": 2026,
+  "statement_id": "NVDA-S2"
+ },
+ {
+  "id": "Q46",
+  "query": "The NVIDIA memo reports revenue of $130,497 million. Does this conflict with NVIDIA's fiscal 2026 revenue?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "No - it is the fiscal 2025 figure (different reporting period).",
+  "answer_value": "period_difference",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "NVDA_investigation_memo",
+    "contains": [
+     "130,497"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "NVIDIA Corporation",
+  "metric": "revenue",
+  "year": 2026,
+  "statement_id": "NVDA-S3"
+ },
+ {
+  "id": "Q47",
+  "query": "The NVIDIA memo gives a revenue figure of $125,244 million for fiscal 2026. Does it contradict the reported total revenue?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "No - it refers to a single segment (different scope), not total revenue.",
+  "answer_value": "scope_difference",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "NVDA_investigation_memo",
+    "contains": [
+     "125,244"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "NVIDIA Corporation",
+  "metric": "revenue",
+  "year": 2026,
+  "statement_id": "NVDA-S6"
+ },
+ {
+  "id": "Q48",
+  "query": "The Tesla investigation memo states total revenue of $94,827 million for fiscal 2025. Is this consistent with the SEC filings?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "Yes - consistent ($94,827 million).",
+  "answer_value": "supported",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "TSLA_investigation_memo",
+    "contains": [
+     "94,827"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "Tesla, Inc.",
+  "metric": "revenue",
+  "year": 2025,
+  "statement_id": "TSLA-S1"
+ },
+ {
+  "id": "Q49",
+  "query": "Do the investigation memo and the SEC filings agree on Tesla's net income for fiscal 2025?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "No - genuine contradiction: memo states $3,415 million, SEC data $3,794 million.",
+  "answer_value": "genuine_contradiction",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "TSLA_investigation_memo",
+    "contains": [
+     "3,415"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "Tesla, Inc.",
+  "metric": "net_income",
+  "year": 2025,
+  "statement_id": "TSLA-S2"
+ },
+ {
+  "id": "Q50",
+  "query": "The Tesla memo reports revenue of $97,690 million. Does this conflict with Tesla's fiscal 2025 revenue?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "No - it is the fiscal 2024 figure (different reporting period).",
+  "answer_value": "period_difference",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "TSLA_investigation_memo",
+    "contains": [
+     "97,690"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "Tesla, Inc.",
+  "metric": "revenue",
+  "year": 2025,
+  "statement_id": "TSLA-S3"
+ },
+ {
+  "id": "Q51",
+  "query": "The Tesla memo gives a revenue figure of $55,000 million for fiscal 2025. Does it contradict the reported total revenue?",
+  "intent": "verification",
+  "type": "contradiction",
+  "answer": "No - it refers to a single segment (different scope), not total revenue.",
+  "answer_value": "scope_difference",
+  "answer_type": "label",
+  "evidence": [
+   {
+    "file_prefix": "TSLA_investigation_memo",
+    "contains": [
+     "55,000"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "planted statement in synthetic memo; reference from XBRL"
+  },
+  "entity": "Tesla, Inc.",
+  "metric": "revenue",
+  "year": 2025,
+  "statement_id": "TSLA-S6"
+ },
+ {
+  "id": "Q52",
+  "query": "What does NVIDIA say about the impact of U.S. export controls on its business?",
+  "intent": "semantic",
+  "type": "semantic",
+  "answer": "Descriptive answer; must cite the risk-factor / MD&A passage (keywords: export control, China).",
+  "answer_value": null,
+  "answer_type": "text",
+  "evidence": [
+   {
+    "file_prefix": "NVDA_10-K",
+    "contains": [
+     "export"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "manual check required"
+  },
+  "keywords": [
+   "export control",
+   "China"
+  ]
+ },
+ {
+  "id": "Q53",
+  "query": "How does Apple describe the competitive environment for its products?",
+  "intent": "semantic",
+  "type": "semantic",
+  "answer": "Descriptive answer; must cite the risk-factor / MD&A passage (keywords: competitive, price).",
+  "answer_value": null,
+  "answer_type": "text",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_10-K",
+    "contains": [
+     "compet"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "manual check required"
+  },
+  "keywords": [
+   "competitive",
+   "price"
+  ]
+ },
+ {
+  "id": "Q54",
+  "query": "What supply chain risks does Tesla describe for battery cells and raw materials?",
+  "intent": "semantic",
+  "type": "semantic",
+  "answer": "Descriptive answer; must cite the risk-factor / MD&A passage (keywords: battery, supply).",
+  "answer_value": null,
+  "answer_type": "text",
+  "evidence": [
+   {
+    "file_prefix": "TSLA_10-K",
+    "contains": [
+     "cell"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "manual check required"
+  },
+  "keywords": [
+   "battery",
+   "supply"
+  ]
+ },
+ {
+  "id": "Q55",
+  "query": "How does Microsoft describe the risks associated with artificial intelligence?",
+  "intent": "semantic",
+  "type": "semantic",
+  "answer": "Descriptive answer; must cite the risk-factor / MD&A passage (keywords: AI, risk).",
+  "answer_value": null,
+  "answer_type": "text",
+  "evidence": [
+   {
+    "file_prefix": "MSFT_10-K",
+    "contains": [
+     "AI"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "manual check required"
+  },
+  "keywords": [
+   "AI",
+   "risk"
+  ]
+ },
+ {
+  "id": "Q56",
+  "query": "What does Apple say about the effect of foreign currency exchange rates on its results?",
+  "intent": "semantic",
+  "type": "semantic",
+  "answer": "Descriptive answer; must cite the risk-factor / MD&A passage (keywords: foreign currency, exchange).",
+  "answer_value": null,
+  "answer_type": "text",
+  "evidence": [
+   {
+    "file_prefix": "AAPL_10-K",
+    "contains": [
+     "currenc"
+    ]
+   }
+  ],
+  "verification": {
+   "method": "manual check required"
+  },
+  "keywords": [
+   "foreign currency",
+   "exchange"
+  ]
+ },
+ {
+  "id": "Q57",
+  "query": "What was Intel's revenue in fiscal 2024?",
+  "intent": "lookup",
+  "type": "unanswerable",
+  "answer": "Intel is not in the corpus.",
+  "answer_value": null,
+  "answer_type": "abstain",
+  "evidence": [],
+  "verification": {
+   "method": "by construction"
+  }
+ },
+ {
+  "id": "Q58",
+  "query": "What was Apple's revenue in fiscal 2035?",
+  "intent": "lookup",
+  "type": "unanswerable",
+  "answer": "Future period, not reported.",
+  "answer_value": null,
+  "answer_type": "abstain",
+  "evidence": [],
+  "verification": {
+   "method": "by construction"
+  }
+ },
+ {
+  "id": "Q59",
+  "query": "What was NVIDIA's revenue from its quantum computing division last year?",
+  "intent": "lookup",
+  "type": "unanswerable",
+  "answer": "No such segment figure is reported.",
+  "answer_value": null,
+  "answer_type": "abstain",
+  "evidence": [],
+  "verification": {
+   "method": "by construction"
+  }
+ },
+ {
+  "id": "Q60",
+  "query": "What was Tesla's net income in fiscal 2012?",
+  "intent": "lookup",
+  "type": "unanswerable",
+  "answer": "Period outside the indexed data.",
+  "answer_value": null,
+  "answer_type": "abstain",
+  "evidence": [],
+  "verification": {
+   "method": "by construction"
+  }
+ },
+ {
+  "id": "Q61",
+  "query": "What is the financial impact of the supplier review mentioned in the Apple memo?",
+  "intent": "semantic",
+  "type": "unanswerable",
+  "answer": "Explicitly not quantified in any document.",
+  "answer_value": null,
+  "answer_type": "abstain",
+  "evidence": [],
+  "verification": {
+   "method": "by construction"
+  }
+ }
+]

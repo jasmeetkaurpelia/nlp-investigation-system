@@ -1,0 +1,216 @@
+{"text": "What is the reported net sales of Fabrikam for 2024?", "label": "lookup"}
+{"text": "what is the reported earnings of adventure works for 2020?", "label": "lookup"}
+{"text": "What is the reported revenue of Fabrikam for 2018?", "label": "lookup"}
+{"text": "What is the reported R&D expense of Coho Vineyard for 2019?", "label": "lookup"}
+{"text": "What is the reported diluted EPS of Northwind Traders for 2024?", "label": "lookup"}
+{"text": "What is the reported cash and cash equivalents of Trey Research for 2023?", "label": "lookup"}
+{"text": "what is the reported net income of adventure works for 2018?", "label": "lookup"}
+{"text": "What is the reported earnings of Humongous Insurance for 2024?", "label": "lookup"}
+{"text": "What is the reported total assets of Wide World Importers for 2021?", "label": "lookup"}
+{"text": "What is the reported diluted EPS of Fabrikam for 2020?", "label": "lookup"}
+{"text": "What is the reported gross profit of Wingtip Toys for 2023?", "label": "lookup"}
+{"text": "What is the reported R&D expense of Tailspin Toys for 2023?", "label": "lookup"}
+{"text": "How large was Fourth Coffee's net sales in fiscal year 2021?", "label": "lookup"}
+{"text": "how large was tailspin toys's earnings in fiscal year 2022?", "label": "lookup"}
+{"text": "How large was Woodgrove Bank's revenue in fiscal year 2019?", "label": "lookup"}
+{"text": "How large was Fabrikam's earnings in fiscal year 2024?", "label": "lookup"}
+{"text": "how large was blue yonder airlines's gross profit in fiscal year 2019?", "label": "lookup"}
+{"text": "How large was Coho Vineyard's operating income in fiscal year 2018?", "label": "lookup"}
+{"text": "How large was Lucerne Publishing's revenue in fiscal year 2020?", "label": "lookup"}
+{"text": "How large was Contoso's total assets in fiscal year 2018?", "label": "lookup"}
+{"text": "how large was northwind traders's total assets in fiscal year 2019?", "label": "lookup"}
+{"text": "How large was Wide World Importers's earnings in fiscal year 2021?", "label": "lookup"}
+{"text": "How large was Adventure Works's net income in fiscal year 2019", "label": "lookup"}
+{"text": "How large was Blue Yonder Airlines's revenue in fiscal year 2021?", "label": "lookup"}
+{"text": "What operating income did Blue Yonder Airlines post in 2021?", "label": "lookup"}
+{"text": "What cash and cash equivalents did Fourth Coffee post in 2019?", "label": "lookup"}
+{"text": "What diluted EPS did Adventure Works post in 2019?", "label": "lookup"}
+{"text": "What gross profit did Humongous Insurance post in 2019?", "label": "lookup"}
+{"text": "what operating income did tailspin toys post in 2019?", "label": "lookup"}
+{"text": "What cash and cash equivalents did Wingtip Toys post in 2021?", "label": "lookup"}
+{"text": "What operating income did Coho Vineyard post in 2018?", "label": "lookup"}
+{"text": "What earnings did Margie's Travel post in 2023?", "label": "lookup"}
+{"text": "what total assets did litware post in 2019?", "label": "lookup"}
+{"text": "What R&D expense did Humongous Insurance post in 2023?", "label": "lookup"}
+{"text": "What net income did Tailspin Toys post in 2020?", "label": "lookup"}
+{"text": "What total assets did Lucerne Publishing post in 2020?", "label": "lookup"}
+{"text": "What was the percentage change in Woodgrove Bank's operating income from 2024 to 2025?", "label": "temporal"}
+{"text": "what was the percentage change in alpine ski house's operating income from 2020 to 2022?", "label": "temporal"}
+{"text": "What was the percentage change in Blue Yonder Airlines's cash and cash equivalents from 2019 to 2021", "label": "temporal"}
+{"text": "What was the percentage change in Adventure Works's cash and cash equivalents from 2019 to 2021?", "label": "temporal"}
+{"text": "what was the percentage change in contoso's earnings from 2024 to 2026?", "label": "temporal"}
+{"text": "What was the percentage change in Alpine Ski House's revenue from 2021 to 2022?", "label": "temporal"}
+{"text": "What was the percentage change in Lucerne Publishing's net income from 2021 to 2023?", "label": "temporal"}
+{"text": "What was the percentage change in Blue Yonder Airlines's revenue from 2024 to 2026?", "label": "temporal"}
+{"text": "What was the percentage change in Proseware's R&D expense from 2024 to 2025", "label": "temporal"}
+{"text": "what was the percentage change in lucerne publishing's net sales from 2020 to 2021?", "label": "temporal"}
+{"text": "What was the percentage change in Tailspin Toys's diluted EPS from 2019 to 2020?", "label": "temporal"}
+{"text": "What was the percentage change in Trey Research's earnings from 2022 to 2023?", "label": "temporal"}
+{"text": "Was Trey Research's net sales higher in 2025 than in 2024?", "label": "temporal"}
+{"text": "Was Woodgrove Bank's cash and cash equivalents higher in 2023 than in 2022", "label": "temporal"}
+{"text": "was fabrikam's earnings higher in 2024 than in 2023?", "label": "temporal"}
+{"text": "Was Northwind Traders's net income higher in 2024 than in 2022?", "label": "temporal"}
+{"text": "Was Contoso's gross profit higher in 2020 than in 2018?", "label": "temporal"}
+{"text": "Was Lucerne Publishing's net sales higher in 2022 than in 2020?", "label": "temporal"}
+{"text": "was trey research's earnings higher in 2026 than in 2024?", "label": "temporal"}
+{"text": "Was Proseware's total assets higher in 2025 than in 2024?", "label": "temporal"}
+{"text": "Was Trey Research's R&D expense higher in 2019 than in 2018", "label": "temporal"}
+{"text": "Was Woodgrove Bank's cash and cash equivalents higher in 2025 than in 2024?", "label": "temporal"}
+{"text": "Was Humongous Insurance's operating income higher in 2021 than in 2020?", "label": "temporal"}
+{"text": "was blue yonder airlines's revenue higher in 2022 than in 2020?", "label": "temporal"}
+{"text": "How did operating income develop at Fabrikam from 2023 through 2025?", "label": "temporal"}
+{"text": "How did revenue develop at Humongous Insurance from 2023 through 2024?", "label": "temporal"}
+{"text": "How did operating income develop at Coho Vineyard from 2024 through 2025?", "label": "temporal"}
+{"text": "How did revenue develop at Lucerne Publishing from 2020 through 2022?", "label": "temporal"}
+{"text": "How did operating income develop at Adventure Works from 2019 through 2020?", "label": "temporal"}
+{"text": "How did diluted EPS develop at Woodgrove Bank from 2019 through 2021?", "label": "temporal"}
+{"text": "How did operating income develop at Tailspin Toys from 2022 through 2024?", "label": "temporal"}
+{"text": "How did operating income develop at Northwind Traders from 2020 through 2022?", "label": "temporal"}
+{"text": "How did total assets develop at Contoso from 2018 through 2020?", "label": "temporal"}
+{"text": "how did revenue develop at fabrikam from 2022 through 2023?", "label": "temporal"}
+{"text": "how did r&d expense develop at fourth coffee from 2023 through 2024?", "label": "temporal"}
+{"text": "How did total assets develop at Alpine Ski House from 2018 through 2019?", "label": "temporal"}
+{"text": "What uncertainties does Woodgrove Bank highlight about export controls?", "label": "semantic"}
+{"text": "What uncertainties does Northwind Traders highlight about climate change?", "label": "semantic"}
+{"text": "what uncertainties does coho vineyard highlight about climate change?", "label": "semantic"}
+{"text": "What uncertainties does Tailspin Toys highlight about inflation?", "label": "semantic"}
+{"text": "What uncertainties does Northwind Traders highlight about litigation?", "label": "semantic"}
+{"text": "What uncertainties does Trey Research highlight about cybersecurity?", "label": "semantic"}
+{"text": "What uncertainties does Woodgrove Bank highlight about cybersecurity?", "label": "semantic"}
+{"text": "What uncertainties does Fourth Coffee highlight about climate change", "label": "semantic"}
+{"text": "What uncertainties does Alpine Ski House highlight about export controls?", "label": "semantic"}
+{"text": "What uncertainties does Fourth Coffee highlight about litigation?", "label": "semantic"}
+{"text": "What uncertainties does Wingtip Toys highlight about inflation?", "label": "semantic"}
+{"text": "What uncertainties does Coho Vineyard highlight about supply chain disruptions?", "label": "semantic"}
+{"text": "what drives demand for proseware's products", "label": "semantic"}
+{"text": "What drives demand for Lucerne Publishing's products?", "label": "semantic"}
+{"text": "What drives demand for Litware's products?", "label": "semantic"}
+{"text": "What drives demand for Alpine Ski House's products?", "label": "semantic"}
+{"text": "what drives demand for tailspin toys's products", "label": "semantic"}
+{"text": "What drives demand for Fabrikam's products?", "label": "semantic"}
+{"text": "What drives demand for Lucerne Publishing's products?", "label": "semantic"}
+{"text": "What drives demand for Adventure Works's products?", "label": "semantic"}
+{"text": "What drives demand for Wide World Importers's products?", "label": "semantic"}
+{"text": "What drives demand for Wide World Importers's products?", "label": "semantic"}
+{"text": "What drives demand for Adventure Works's products?", "label": "semantic"}
+{"text": "What drives demand for Alpine Ski House's products?", "label": "semantic"}
+{"text": "In what way could climate change hurt Blue Yonder Airlines's business?", "label": "semantic"}
+{"text": "In what way could foreign exchange risk hurt Northwind Traders's business?", "label": "semantic"}
+{"text": "In what way could cybersecurity hurt Lucerne Publishing's business?", "label": "semantic"}
+{"text": "In what way could regulation hurt Contoso's business?", "label": "semantic"}
+{"text": "In what way could climate change hurt Alpine Ski House's business", "label": "semantic"}
+{"text": "In what way could climate change hurt Tailspin Toys's business?", "label": "semantic"}
+{"text": "In what way could competition hurt Blue Yonder Airlines's business?", "label": "semantic"}
+{"text": "In what way could regulation hurt Wide World Importers's business?", "label": "semantic"}
+{"text": "In what way could interest rates hurt Alpine Ski House's business?", "label": "semantic"}
+{"text": "In what way could regulation hurt Contoso's business?", "label": "semantic"}
+{"text": "In what way could foreign exchange risk hurt Fourth Coffee's business?", "label": "semantic"}
+{"text": "In what way could inflation hurt Woodgrove Bank's business?", "label": "semantic"}
+{"text": "What partnerships does Fabrikam have?", "label": "relationship"}
+{"text": "What partnerships does Humongous Insurance have?", "label": "relationship"}
+{"text": "What partnerships does Woodgrove Bank have?", "label": "relationship"}
+{"text": "What partnerships does Tailspin Toys have?", "label": "relationship"}
+{"text": "What partnerships does Adventure Works have?", "label": "relationship"}
+{"text": "What partnerships does Northwind Traders have", "label": "relationship"}
+{"text": "What partnerships does Adventure Works have?", "label": "relationship"}
+{"text": "What partnerships does Fabrikam have", "label": "relationship"}
+{"text": "What partnerships does Blue Yonder Airlines have?", "label": "relationship"}
+{"text": "What partnerships does Wingtip Toys have?", "label": "relationship"}
+{"text": "What partnerships does Contoso have?", "label": "relationship"}
+{"text": "What partnerships does Humongous Insurance have?", "label": "relationship"}
+{"text": "Which entities has Alpine Ski House invested in?", "label": "relationship"}
+{"text": "Which entities has Litware invested in?", "label": "relationship"}
+{"text": "Which entities has Fourth Coffee invested in?", "label": "relationship"}
+{"text": "Which entities has Fabrikam invested in?", "label": "relationship"}
+{"text": "Which entities has Tailspin Toys invested in?", "label": "relationship"}
+{"text": "Which entities has Humongous Insurance invested in?", "label": "relationship"}
+{"text": "Which entities has Tailspin Toys invested in?", "label": "relationship"}
+{"text": "Which entities has Woodgrove Bank invested in?", "label": "relationship"}
+{"text": "Which entities has Proseware invested in?", "label": "relationship"}
+{"text": "which entities has trey research invested in?", "label": "relationship"}
+{"text": "Which entities has Northwind Traders invested in?", "label": "relationship"}
+{"text": "Which entities has Northwind Traders invested in?", "label": "relationship"}
+{"text": "Who does Fourth Coffee buy cloud capacity from?", "label": "relationship"}
+{"text": "Who does Tailspin Toys buy displays from?", "label": "relationship"}
+{"text": "Who does Lucerne Publishing buy cloud capacity from?", "label": "relationship"}
+{"text": "Who does Blue Yonder Airlines buy memory from?", "label": "relationship"}
+{"text": "Who does Woodgrove Bank buy batteries from", "label": "relationship"}
+{"text": "Who does Wingtip Toys buy memory from?", "label": "relationship"}
+{"text": "Who does Contoso buy displays from?", "label": "relationship"}
+{"text": "Who does Trey Research buy batteries from?", "label": "relationship"}
+{"text": "Who does Adventure Works buy batteries from?", "label": "relationship"}
+{"text": "who does fourth coffee buy chips from?", "label": "relationship"}
+{"text": "Who does Litware buy batteries from?", "label": "relationship"}
+{"text": "who does northwind traders buy cloud capacity from?", "label": "relationship"}
+{"text": "What share of the combined net income of Fourth Coffee and Coho Vineyard came from Fourth Coffee in 2023", "label": "multi_hop"}
+{"text": "What share of the combined total assets of Fabrikam and Northwind Traders came from Fabrikam in 2022?", "label": "multi_hop"}
+{"text": "what share of the combined diluted eps of woodgrove bank and humongous insurance came from woodgrove bank in 2022?", "label": "multi_hop"}
+{"text": "What share of the combined net sales of Humongous Insurance and Wide World Importers came from Humongous Insurance in 2019", "label": "multi_hop"}
+{"text": "What share of the combined earnings of Alpine Ski House and Proseware came from Alpine Ski House in 2018?", "label": "multi_hop"}
+{"text": "What share of the combined operating income of Litware and Humongous Insurance came from Litware in 2023?", "label": "multi_hop"}
+{"text": "What share of the combined total assets of Trey Research and Woodgrove Bank came from Trey Research in 2021?", "label": "multi_hop"}
+{"text": "What share of the combined net income of Blue Yonder Airlines and Lucerne Publishing came from Blue Yonder Airlines in 2024?", "label": "multi_hop"}
+{"text": "What share of the combined net income of Litware and Wingtip Toys came from Litware in 2022?", "label": "multi_hop"}
+{"text": "What share of the combined revenue of Margie's Travel and Wingtip Toys came from Margie's Travel in 2020?", "label": "multi_hop"}
+{"text": "what share of the combined revenue of trey research and fourth coffee came from trey research in 2023?", "label": "multi_hop"}
+{"text": "What share of the combined net sales of Fabrikam and Lucerne Publishing came from Fabrikam in 2023?", "label": "multi_hop"}
+{"text": "Who had the better net margin in 2018, Wingtip Toys or Proseware?", "label": "multi_hop"}
+{"text": "who had the better net margin in 2021, fourth coffee or woodgrove bank?", "label": "multi_hop"}
+{"text": "Who had the better net margin in 2018, Contoso or Adventure Works?", "label": "multi_hop"}
+{"text": "Who had the better net margin in 2021, Humongous Insurance or Blue Yonder Airlines?", "label": "multi_hop"}
+{"text": "Who had the better net margin in 2021, Fabrikam or Lucerne Publishing?", "label": "multi_hop"}
+{"text": "Who had the better net margin in 2022, Contoso or Wide World Importers?", "label": "multi_hop"}
+{"text": "Who had the better net margin in 2018, Contoso or Wide World Importers?", "label": "multi_hop"}
+{"text": "Who had the better net margin in 2021, Trey Research or Northwind Traders?", "label": "multi_hop"}
+{"text": "Who had the better net margin in 2018, Tailspin Toys or Margie's Travel?", "label": "multi_hop"}
+{"text": "Who had the better net margin in 2019, Tailspin Toys or Adventure Works", "label": "multi_hop"}
+{"text": "Who had the better net margin in 2023, Margie's Travel or Coho Vineyard?", "label": "multi_hop"}
+{"text": "Who had the better net margin in 2021, Woodgrove Bank or Wide World Importers?", "label": "multi_hop"}
+{"text": "Between Humongous Insurance and Contoso, whose cash and cash equivalents was bigger in 2024?", "label": "multi_hop"}
+{"text": "Between Alpine Ski House and Contoso, whose R&D expense was bigger in 2022?", "label": "multi_hop"}
+{"text": "Between Alpine Ski House and Fourth Coffee, whose diluted EPS was bigger in 2024?", "label": "multi_hop"}
+{"text": "Between Alpine Ski House and Adventure Works, whose net income was bigger in 2022?", "label": "multi_hop"}
+{"text": "Between Fourth Coffee and Contoso, whose net sales was bigger in 2018?", "label": "multi_hop"}
+{"text": "between blue yonder airlines and wingtip toys, whose revenue was bigger in 2024", "label": "multi_hop"}
+{"text": "Between Fabrikam and Adventure Works, whose net sales was bigger in 2022?", "label": "multi_hop"}
+{"text": "Between Litware and Proseware, whose cash and cash equivalents was bigger in 2018?", "label": "multi_hop"}
+{"text": "between alpine ski house and wide world importers, whose diluted eps was bigger in 2023?", "label": "multi_hop"}
+{"text": "Between Fourth Coffee and Fabrikam, whose cash and cash equivalents was bigger in 2019?", "label": "multi_hop"}
+{"text": "Between Northwind Traders and Proseware, whose diluted EPS was bigger in 2019", "label": "multi_hop"}
+{"text": "between lucerne publishing and alpine ski house, whose revenue was bigger in 2018?", "label": "multi_hop"}
+{"text": "confirm or refute: northwind traders's revenue in 2023 was $13.5 million.", "label": "verification"}
+{"text": "Confirm or refute: Northwind Traders's operating income in 2021 was $262.5 million.", "label": "verification"}
+{"text": "Confirm or refute: Northwind Traders's net sales in 2022 was $174 million.", "label": "verification"}
+{"text": "Confirm or refute: Contoso's R&D expense in 2018 was $156.5 million.", "label": "verification"}
+{"text": "Confirm or refute: Blue Yonder Airlines's gross profit in 2019 was $333.5 million", "label": "verification"}
+{"text": "Confirm or refute: Contoso's cash and cash equivalents in 2022 was $142.5 million.", "label": "verification"}
+{"text": "Confirm or refute: Woodgrove Bank's earnings in 2021 was $146.5 million.", "label": "verification"}
+{"text": "confirm or refute: litware's cash and cash equivalents in 2021 was $328,000 million.", "label": "verification"}
+{"text": "confirm or refute: proseware's net income in 2020 was $140 million.", "label": "verification"}
+{"text": "Confirm or refute: Tailspin Toys's R&D expense in 2021 was $326,000 million.", "label": "verification"}
+{"text": "Confirm or refute: Wingtip Toys's operating income in 2024 was $271.5 million.", "label": "verification"}
+{"text": "Confirm or refute: Contoso's total assets in 2020 was $41 million.", "label": "verification"}
+{"text": "Are the memo's numbers for Proseware supported by the filings?", "label": "verification"}
+{"text": "Are the memo's numbers for Fourth Coffee supported by the filings", "label": "verification"}
+{"text": "Are the memo's numbers for Adventure Works supported by the filings?", "label": "verification"}
+{"text": "are the memo's numbers for proseware supported by the filings?", "label": "verification"}
+{"text": "Are the memo's numbers for Litware supported by the filings?", "label": "verification"}
+{"text": "Are the memo's numbers for Fourth Coffee supported by the filings?", "label": "verification"}
+{"text": "Are the memo's numbers for Margie's Travel supported by the filings?", "label": "verification"}
+{"text": "Are the memo's numbers for Lucerne Publishing supported by the filings?", "label": "verification"}
+{"text": "Are the memo's numbers for Trey Research supported by the filings?", "label": "verification"}
+{"text": "Are the memo's numbers for Lucerne Publishing supported by the filings?", "label": "verification"}
+{"text": "are the memo's numbers for contoso supported by the filings?", "label": "verification"}
+{"text": "are the memo's numbers for fabrikam supported by the filings?", "label": "verification"}
+{"text": "Can the memo's statement on Adventure Works's revenue be trusted?", "label": "verification"}
+{"text": "Can the memo's statement on Blue Yonder Airlines's total assets be trusted?", "label": "verification"}
+{"text": "Can the memo's statement on Fourth Coffee's gross profit be trusted?", "label": "verification"}
+{"text": "Can the memo's statement on Proseware's net sales be trusted?", "label": "verification"}
+{"text": "Can the memo's statement on Fabrikam's diluted EPS be trusted?", "label": "verification"}
+{"text": "Can the memo's statement on Adventure Works's net sales be trusted?", "label": "verification"}
+{"text": "Can the memo's statement on Alpine Ski House's earnings be trusted?", "label": "verification"}
+{"text": "Can the memo's statement on Blue Yonder Airlines's R&D expense be trusted?", "label": "verification"}
+{"text": "can the memo's statement on woodgrove bank's operating income be trusted?", "label": "verification"}
+{"text": "Can the memo's statement on Tailspin Toys's gross profit be trusted", "label": "verification"}
+{"text": "Can the memo's statement on Coho Vineyard's operating income be trusted", "label": "verification"}
+{"text": "Can the memo's statement on Fourth Coffee's gross profit be trusted?", "label": "verification"}

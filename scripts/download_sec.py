@@ -22,6 +22,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import time
 from pathlib import Path
 
@@ -187,8 +188,10 @@ def main() -> None:
                 break
             acc = f["accessionNumber"].replace("-", "")
             idx = sec.get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/index.json", as_json=True)
-            ex = [i["name"] for i in idx["directory"]["item"]
-                  if "99" in i["name"].lower() and i["name"].lower().endswith((".htm", ".html"))]
+            htm = [i["name"] for i in idx["directory"]["item"] if i["name"].lower().endswith((".htm", ".html"))
+                   and i["name"] != f["primaryDocument"] and "index" not in i["name"].lower()]
+            # exhibit naming differs per filer (Apple: ...ex991..., NVIDIA: q3fy26pr.htm) -> prefer '99'/'pr' names
+            ex = [n for n in htm if "99" in n.lower()] or [n for n in htm if re.search(r"pr\b|press|release", n.lower())] or htm
             if not ex:
                 continue
             url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{sorted(ex)[0]}"

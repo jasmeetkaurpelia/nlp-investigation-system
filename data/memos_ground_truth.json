@@ -1,0 +1,483 @@
+{
+  "generated": "2026-12-13",
+  "memos": [
+    {
+      "file": "AAPL_investigation_memo.pdf",
+      "ticker": "AAPL"
+    },
+    {
+      "file": "MSFT_investigation_memo.pdf",
+      "ticker": "MSFT"
+    },
+    {
+      "file": "NVDA_investigation_memo.pdf",
+      "ticker": "NVDA"
+    },
+    {
+      "file": "TSLA_investigation_memo.pdf",
+      "ticker": "TSLA"
+    }
+  ],
+  "statements": [
+    {
+      "id": "AAPL-S1",
+      "ticker": "AAPL",
+      "entity": "Apple Inc.",
+      "label": "supported",
+      "text": "According to the company's annual report, total net sales for fiscal 2026 amounted to $478,834 million.",
+      "metric": "revenue",
+      "fiscal_year": 2026,
+      "stated_value": 478834000000.0,
+      "true_value": 478834000000.0,
+      "file": "AAPL_investigation_memo.pdf"
+    },
+    {
+      "id": "AAPL-S2",
+      "ticker": "AAPL",
+      "entity": "Apple Inc.",
+      "label": "genuine_contradiction",
+      "text": "Our review of internal management accounts indicates that net income for fiscal 2026 was $142,749 million.",
+      "metric": "net_income",
+      "fiscal_year": 2026,
+      "stated_value": 142749000000.0,
+      "true_value": 132175000000.0,
+      "file": "AAPL_investigation_memo.pdf"
+    },
+    {
+      "id": "AAPL-S3",
+      "ticker": "AAPL",
+      "entity": "Apple Inc.",
+      "label": "period_difference",
+      "text": "In the prior fiscal year (fiscal 2025) revenue was $416,161 million.",
+      "metric": "revenue",
+      "fiscal_year": 2025,
+      "stated_value": 416161000000.0,
+      "true_value": 416161000000.0,
+      "compared_with_fiscal_year": 2026,
+      "file": "AAPL_investigation_memo.pdf"
+    },
+    {
+      "id": "AAPL-S4",
+      "ticker": "AAPL",
+      "entity": "Apple Inc.",
+      "label": "period_difference",
+      "text": "Revenue for the quarter ended 2026-06-27 was $109,417 million.",
+      "metric": "revenue",
+      "period": "quarter",
+      "period_end": "2026-06-27",
+      "stated_value": 109417000000.0,
+      "true_value": 109417000000.0,
+      "file": "AAPL_investigation_memo.pdf"
+    },
+    {
+      "id": "AAPL-S5",
+      "ticker": "AAPL",
+      "entity": "Apple Inc.",
+      "label": "terminology_variant",
+      "text": "Top-line turnover came to roughly $478.8 billion in fiscal 2026.",
+      "metric": "revenue",
+      "fiscal_year": 2026,
+      "stated_value": 478800000000.0,
+      "true_value": 478834000000.0,
+      "file": "AAPL_investigation_memo.pdf"
+    },
+    {
+      "id": "AAPL-S6",
+      "ticker": "AAPL",
+      "entity": "Apple Inc.",
+      "label": "scope_difference",
+      "text": "The largest reportable segment alone generated revenue of about $277,724 million in fiscal 2026.",
+      "metric": "revenue",
+      "fiscal_year": 2026,
+      "scope": "segment",
+      "stated_value": 277724000000.0,
+      "true_value": null,
+      "file": "AAPL_investigation_memo.pdf"
+    },
+    {
+      "id": "AAPL-S7",
+      "ticker": "AAPL",
+      "entity": "Apple Inc.",
+      "label": "entity_difference",
+      "text": "For comparison, Microsoft Corporation reported net income of $133,749 million for fiscal 2026.",
+      "metric": "net_income",
+      "fiscal_year": 2026,
+      "about_entity": "Microsoft Corporation",
+      "stated_value": 133749000000.0,
+      "true_value": 133749000000.0,
+      "file": "AAPL_investigation_memo.pdf"
+    },
+    {
+      "id": "AAPL-S8",
+      "ticker": "AAPL",
+      "entity": "Apple Inc.",
+      "label": "missing_information",
+      "text": "The financial impact of the supplier review raised by the client has not been quantified in any document available to us.",
+      "topic": "supplier review impact",
+      "file": "AAPL_investigation_memo.pdf"
+    },
+    {
+      "id": "AAPL-S9",
+      "ticker": "AAPL",
+      "entity": "Apple Inc.",
+      "label": "relationship",
+      "text": "Apple Inc. relies on Taiwan Semiconductor Manufacturing Company (TSMC) as the foundry for its in-house designed processors.",
+      "subject": "Apple Inc.",
+      "relation": "supplier",
+      "object": "Taiwan Semiconductor Manufacturing Company",
+      "file": "AAPL_investigation_memo.pdf"
+    },
+    {
+      "id": "MSFT-S1",
+      "ticker": "MSFT",
+      "entity": "Microsoft Corporation",
+      "label": "supported",
+      "text": "According to the company's annual report, revenue for fiscal 2026 amounted to $331,839 million.",
+      "metric": "revenue",
+      "fiscal_year": 2026,
+      "stated_value": 331839000000.0,
+      "true_value": 331839000000.0,
+      "file": "MSFT_investigation_memo.pdf"
+    },
+    {
+      "id": "MSFT-S2",
+      "ticker": "MSFT",
+      "entity": "Microsoft Corporation",
+      "label": "genuine_contradiction",
+      "text": "Our review of internal management accounts indicates that operating income for fiscal 2026 was $144,370 million.",
+      "metric": "operating_income",
+      "fiscal_year": 2026,
+      "stated_value": 144370000000.0,
+      "true_value": 155237000000.0,
+      "file": "MSFT_investigation_memo.pdf"
+    },
+    {
+      "id": "MSFT-S3",
+      "ticker": "MSFT",
+      "entity": "Microsoft Corporation",
+      "label": "period_difference",
+      "text": "In the prior fiscal year (fiscal 2025) revenue was $281,724 million.",
+      "metric": "revenue",
+      "fiscal_year": 2025,
+      "stated_value": 281724000000.0,
+      "true_value": 281724000000.0,
+      "compared_with_fiscal_year": 2026,
+      "file": "MSFT_investigation_memo.pdf"
+    },
+    {
+      "id": "MSFT-S4",
+      "ticker": "MSFT",
+      "entity": "Microsoft Corporation",
+      "label": "period_difference",
+      "text": "Revenue for the quarter ended 2026-09-30 was $92,279 million.",
+      "metric": "revenue",
+      "period": "quarter",
+      "period_end": "2026-09-30",
+      "stated_value": 92279000000.0,
+      "true_value": 92279000000.0,
+      "file": "MSFT_investigation_memo.pdf"
+    },
+    {
+      "id": "MSFT-S5",
+      "ticker": "MSFT",
+      "entity": "Microsoft Corporation",
+      "label": "terminology_variant",
+      "text": "Top-line turnover came to roughly $331.8 billion in fiscal 2026.",
+      "metric": "revenue",
+      "fiscal_year": 2026,
+      "stated_value": 331800000000.0,
+      "true_value": 331839000000.0,
+      "file": "MSFT_investigation_memo.pdf"
+    },
+    {
+      "id": "MSFT-S6",
+      "ticker": "MSFT",
+      "entity": "Microsoft Corporation",
+      "label": "scope_difference",
+      "text": "The largest reportable segment alone generated revenue of about $192,467 million in fiscal 2026.",
+      "metric": "revenue",
+      "fiscal_year": 2026,
+      "scope": "segment",
+      "stated_value": 192467000000.0,
+      "true_value": null,
+      "file": "MSFT_investigation_memo.pdf"
+    },
+    {
+      "id": "MSFT-S7",
+      "ticker": "MSFT",
+      "entity": "Microsoft Corporation",
+      "label": "entity_difference",
+      "text": "For comparison, NVIDIA Corporation reported net income of $120,067 million for fiscal 2026.",
+      "metric": "net_income",
+      "fiscal_year": 2026,
+      "about_entity": "NVIDIA Corporation",
+      "stated_value": 120067000000.0,
+      "true_value": 120067000000.0,
+      "file": "MSFT_investigation_memo.pdf"
+    },
+    {
+      "id": "MSFT-S8",
+      "ticker": "MSFT",
+      "entity": "Microsoft Corporation",
+      "label": "missing_information",
+      "text": "The financial impact of the supplier review raised by the client has not been quantified in any document available to us.",
+      "topic": "supplier review impact",
+      "file": "MSFT_investigation_memo.pdf"
+    },
+    {
+      "id": "MSFT-S9",
+      "ticker": "MSFT",
+      "entity": "Microsoft Corporation",
+      "label": "relationship",
+      "text": "Microsoft Corporation completed its acquisition of Activision Blizzard in October 2023.",
+      "subject": "Microsoft Corporation",
+      "relation": "acquired",
+      "object": "Activision Blizzard",
+      "file": "MSFT_investigation_memo.pdf"
+    },
+    {
+      "id": "MSFT-S10",
+      "ticker": "MSFT",
+      "entity": "Microsoft Corporation",
+      "label": "relationship",
+      "text": "Microsoft Corporation maintains a strategic partnership with OpenAI and provides cloud infrastructure through Azure.",
+      "subject": "Microsoft Corporation",
+      "relation": "partner",
+      "object": "OpenAI",
+      "file": "MSFT_investigation_memo.pdf"
+    },
+    {
+      "id": "NVDA-S1",
+      "ticker": "NVDA",
+      "entity": "NVIDIA Corporation",
+      "label": "supported",
+      "text": "According to the company's annual report, gross profit for fiscal 2026 amounted to $153,463 million.",
+      "metric": "gross_profit",
+      "fiscal_year": 2026,
+      "stated_value": 153463000000.0,
+      "true_value": 153463000000.0,
+      "file": "NVDA_investigation_memo.pdf"
+    },
+    {
+      "id": "NVDA-S2",
+      "ticker": "NVDA",
+      "entity": "NVIDIA Corporation",
+      "label": "genuine_contradiction",
+      "text": "Our review of internal management accounts indicates that revenue for fiscal 2026 was $228,894 million.",
+      "metric": "revenue",
+      "fiscal_year": 2026,
+      "stated_value": 228894000000.0,
+      "true_value": 215938000000.0,
+      "file": "NVDA_investigation_memo.pdf"
+    },
+    {
+      "id": "NVDA-S3",
+      "ticker": "NVDA",
+      "entity": "NVIDIA Corporation",
+      "label": "period_difference",
+      "text": "In the prior fiscal year (fiscal 2025) revenue was $130,497 million.",
+      "metric": "revenue",
+      "fiscal_year": 2025,
+      "stated_value": 130497000000.0,
+      "true_value": 130497000000.0,
+      "compared_with_fiscal_year": 2026,
+      "file": "NVDA_investigation_memo.pdf"
+    },
+    {
+      "id": "NVDA-S4",
+      "ticker": "NVDA",
+      "entity": "NVIDIA Corporation",
+      "label": "period_difference",
+      "text": "Revenue for the quarter ended 2026-10-25 was $115,844 million.",
+      "metric": "revenue",
+      "period": "quarter",
+      "period_end": "2026-10-25",
+      "stated_value": 115844000000.0,
+      "true_value": 115844000000.0,
+      "file": "NVDA_investigation_memo.pdf"
+    },
+    {
+      "id": "NVDA-S5",
+      "ticker": "NVDA",
+      "entity": "NVIDIA Corporation",
+      "label": "terminology_variant",
+      "text": "Top-line turnover came to roughly $215.9 billion in fiscal 2026.",
+      "metric": "revenue",
+      "fiscal_year": 2026,
+      "stated_value": 215900000000.0,
+      "true_value": 215938000000.0,
+      "file": "NVDA_investigation_memo.pdf"
+    },
+    {
+      "id": "NVDA-S6",
+      "ticker": "NVDA",
+      "entity": "NVIDIA Corporation",
+      "label": "scope_difference",
+      "text": "The largest reportable segment alone generated revenue of about $125,244 million in fiscal 2026.",
+      "metric": "revenue",
+      "fiscal_year": 2026,
+      "scope": "segment",
+      "stated_value": 125244000000.0,
+      "true_value": null,
+      "file": "NVDA_investigation_memo.pdf"
+    },
+    {
+      "id": "NVDA-S7",
+      "ticker": "NVDA",
+      "entity": "NVIDIA Corporation",
+      "label": "entity_difference",
+      "text": "For comparison, Tesla, Inc. reported net income of $3,794 million for fiscal 2025.",
+      "metric": "net_income",
+      "fiscal_year": 2025,
+      "about_entity": "Tesla, Inc.",
+      "stated_value": 3794000000.0,
+      "true_value": 3794000000.0,
+      "file": "NVDA_investigation_memo.pdf"
+    },
+    {
+      "id": "NVDA-S8",
+      "ticker": "NVDA",
+      "entity": "NVIDIA Corporation",
+      "label": "missing_information",
+      "text": "The financial impact of the supplier review raised by the client has not been quantified in any document available to us.",
+      "topic": "supplier review impact",
+      "file": "NVDA_investigation_memo.pdf"
+    },
+    {
+      "id": "NVDA-S9",
+      "ticker": "NVDA",
+      "entity": "NVIDIA Corporation",
+      "label": "relationship",
+      "text": "NVIDIA Corporation relies on Taiwan Semiconductor Manufacturing Company (TSMC) to manufacture its GPUs.",
+      "subject": "NVIDIA Corporation",
+      "relation": "supplier",
+      "object": "Taiwan Semiconductor Manufacturing Company",
+      "file": "NVDA_investigation_memo.pdf"
+    },
+    {
+      "id": "NVDA-S10",
+      "ticker": "NVDA",
+      "entity": "NVIDIA Corporation",
+      "label": "relationship",
+      "text": "Microsoft Corporation is one of the large cloud customers purchasing NVIDIA Corporation data center GPUs.",
+      "subject": "NVIDIA Corporation",
+      "relation": "customer",
+      "object": "Microsoft Corporation",
+      "file": "NVDA_investigation_memo.pdf"
+    },
+    {
+      "id": "TSLA-S1",
+      "ticker": "TSLA",
+      "entity": "Tesla, Inc.",
+      "label": "supported",
+      "text": "According to the company's annual report, total revenues for fiscal 2025 amounted to $94,827 million.",
+      "metric": "revenue",
+      "fiscal_year": 2025,
+      "stated_value": 94827000000.0,
+      "true_value": 94827000000.0,
+      "file": "TSLA_investigation_memo.pdf"
+    },
+    {
+      "id": "TSLA-S2",
+      "ticker": "TSLA",
+      "entity": "Tesla, Inc.",
+      "label": "genuine_contradiction",
+      "text": "Our review of internal management accounts indicates that net income for fiscal 2025 was $3,415 million.",
+      "metric": "net_income",
+      "fiscal_year": 2025,
+      "stated_value": 3415000000.0,
+      "true_value": 3794000000.0,
+      "file": "TSLA_investigation_memo.pdf"
+    },
+    {
+      "id": "TSLA-S3",
+      "ticker": "TSLA",
+      "entity": "Tesla, Inc.",
+      "label": "period_difference",
+      "text": "In the prior fiscal year (fiscal 2024) revenue was $97,690 million.",
+      "metric": "revenue",
+      "fiscal_year": 2024,
+      "stated_value": 97690000000.0,
+      "true_value": 97690000000.0,
+      "compared_with_fiscal_year": 2025,
+      "file": "TSLA_investigation_memo.pdf"
+    },
+    {
+      "id": "TSLA-S4",
+      "ticker": "TSLA",
+      "entity": "Tesla, Inc.",
+      "label": "period_difference",
+      "text": "Revenue for the quarter ended 2026-09-30 was $28,046 million.",
+      "metric": "revenue",
+      "period": "quarter",
+      "period_end": "2026-09-30",
+      "stated_value": 28046000000.0,
+      "true_value": 28046000000.0,
+      "file": "TSLA_investigation_memo.pdf"
+    },
+    {
+      "id": "TSLA-S5",
+      "ticker": "TSLA",
+      "entity": "Tesla, Inc.",
+      "label": "terminology_variant",
+      "text": "Top-line turnover came to roughly $94.8 billion in fiscal 2025.",
+      "metric": "revenue",
+      "fiscal_year": 2025,
+      "stated_value": 94800000000.0,
+      "true_value": 94827000000.0,
+      "file": "TSLA_investigation_memo.pdf"
+    },
+    {
+      "id": "TSLA-S6",
+      "ticker": "TSLA",
+      "entity": "Tesla, Inc.",
+      "label": "scope_difference",
+      "text": "The largest reportable segment alone generated revenue of about $55,000 million in fiscal 2025.",
+      "metric": "revenue",
+      "fiscal_year": 2025,
+      "scope": "segment",
+      "stated_value": 55000000000.0,
+      "true_value": null,
+      "file": "TSLA_investigation_memo.pdf"
+    },
+    {
+      "id": "TSLA-S7",
+      "ticker": "TSLA",
+      "entity": "Tesla, Inc.",
+      "label": "entity_difference",
+      "text": "For comparison, Apple Inc. reported net income of $132,175 million for fiscal 2026.",
+      "metric": "net_income",
+      "fiscal_year": 2026,
+      "about_entity": "Apple Inc.",
+      "stated_value": 132175000000.0,
+      "true_value": 132175000000.0,
+      "file": "TSLA_investigation_memo.pdf"
+    },
+    {
+      "id": "TSLA-S8",
+      "ticker": "TSLA",
+      "entity": "Tesla, Inc.",
+      "label": "missing_information",
+      "text": "The financial impact of the supplier review raised by the client has not been quantified in any document available to us.",
+      "topic": "supplier review impact",
+      "file": "TSLA_investigation_memo.pdf"
+    },
+    {
+      "id": "TSLA-S9",
+      "ticker": "TSLA",
+      "entity": "Tesla, Inc.",
+      "label": "relationship",
+      "text": "Tesla, Inc. sources lithium-ion battery cells from Panasonic, among other suppliers.",
+      "subject": "Tesla, Inc.",
+      "relation": "supplier",
+      "object": "Panasonic",
+      "file": "TSLA_investigation_memo.pdf"
+    }
+  ],
+  "near_duplicates": [
+    [
+      "MSFT_investigation_memo.pdf",
+      "MSFT_investigation_memo_reissued.pdf"
+    ]
+  ]
+}

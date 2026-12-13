@@ -1,0 +1,11 @@
+{
+  "company": "NVIDIA Corporation",
+  "ticker": "NVDA",
+  "cik": 1045810,
+  "source": "SEC EDGAR",
+  "form": "8-K EX-99",
+  "doc_type": "earnings_release",
+  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm",
+  "accession": "0001045810-26-000073",
+  "filing_date": "2026-08-26"
+}
