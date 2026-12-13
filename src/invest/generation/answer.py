@@ -84,7 +84,7 @@ def generate_extractive(query: str, evidence: list[dict], resolved: list[dict], 
         ids = [c2e.get(c["primary"]["source"]), c2e.get(c["secondary"]["source"])] if c2e else []
         ids = [i for i in ids if i]
         if len(ids) == 2:
-            add(f"The sources conflict: {c['secondary']['text'].strip()}", [ids[1]], "fact")
+            add(f"A {c['secondary'].get('doc_type') or 'secondary'} source states a conflicting figure: {c['secondary']['text'].strip()}", [ids[1]], "fact")
     if not claims and allow_sentences:
         q = set(tokenize(query))
         scored = []

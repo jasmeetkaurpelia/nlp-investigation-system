@@ -289,8 +289,11 @@ class Investigator:
             except Exception:
                 text_conf = []
         focus_ents = set(plan.entities)
+        q_toks0 = set(tokenize(query))
+        # explicit "not quantified / not disclosed" statements are only reported when they concern the question
         miss_stmt = [m for m in missing_information(sents)
-                     if not focus_ents or self.kb.chunks[evidence[c2e[m["source"]]]["idx"]]["company"] in focus_ents]
+                     if (not focus_ents or self.kb.chunks[evidence[c2e[m["source"]]]["idx"]]["company"] in focus_ents)
+                     and len(q_toks0 & set(tokenize(m["text"]))) / max(1, len(q_toks0)) >= 0.2]
 
         supported = [v for v in verdicts if v["status"] in ("supported", "not_verified")]
         uncertain = [v for v in verdicts if v["status"] == "uncertain"]
@@ -333,8 +336,9 @@ class Investigator:
         report = {
             "supported_facts": [{"claim": v["claim"], "sources": [src(e) for e in v["evidence"]], "basis": v.get("reason")}
                                 for v in supported if v.get("type") != "inference"],
-            "inferences": [{"claim": v["claim"], "sources": [src(e) for e in v["evidence"]]} for v in supported if v.get("type") == "inference"]
-                          + [{"claim": c["statement"], "sources": [src(e) for e in c["evidence"]], "computed": True} for c in computed],
+            "inferences": list({x["claim"]: x for x in
+                                [{"claim": v["claim"], "sources": [src(e) for e in v["evidence"]]} for v in supported if v.get("type") == "inference"]
+                                + [{"claim": c["statement"], "sources": [src(e) for e in c["evidence"]], "computed": True} for c in computed]}.values()),
             "conflicts": report_c.get("conflicts", []) + [c for c in text_conf if c["label"] == "textual_contradiction"],
             "explained_differences": report_c.get("explained_differences", []) + [c for c in text_conf if c["label"] != "textual_contradiction"],
             "agreements": report_c.get("agreements", []),

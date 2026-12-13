@@ -99,6 +99,10 @@ class Verifier:
         missing_ents = sorted(e for e in ents if e not in ev_ents)
         res["checks"]["entities"] = {"claimed": sorted(ents), "not_found": missing_ents}
         windows = [w for e in cited for w in self._windows(text, e["text"])]
+        # computed results (comparisons, growth, margins) derived in code from the SAME cited evidence are
+        # valid premises: they let NLI check comparative/derived claims that no single passage states
+        cited_ids = set(claim.get("evidence", []))
+        windows += [c["statement"] for c in (computed or []) if cited_ids & set(c["evidence"])]
         preds = self.nli.predict([(w, text) for w in windows]) if windows else []
         ent = max((p.get("entailment", 0) for p in preds), default=0.0)
         con = max((p.get("contradiction", 0) for p in preds), default=0.0)

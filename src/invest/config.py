@@ -17,7 +17,18 @@ def _merge(a: dict, b: dict) -> dict:
     return out
 
 
+def load_env() -> None:
+    """Read KEY=VALUE lines from .env into the environment (does not override existing variables)."""
+    env = ROOT / ".env"
+    if env.exists():
+        for line in env.read_text(encoding="utf-8-sig").splitlines():
+            if "=" in line and not line.strip().startswith("#"):
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
 def load_config(path: str | Path | None = None, overrides: dict | None = None) -> dict:
+    load_env()
     path = Path(path) if path else ROOT / "config.yaml"
     cfg = yaml.safe_load(path.read_text())
     if os.environ.get("INVEST_DATA"):
