@@ -6,11 +6,11 @@ Queries: 61; index: 29 documents, 1533 chunks; embedding: sentence-transformers/
 
 | strategy | n | hit@1 | hit@5 | evrecall@5 | evrecall@10 | mrr | ndcg@10 | ms |
 |---|---|---|---|---|---|---|---|---|
-| bm25 | 56 | 0.4464 | 0.7143 | 0.507 | 0.5951 | 0.5435 | 0.7299 | 2.1571 |
-| dense | 56 | 0.6607 | 0.9107 | 0.6158 | 0.672 | 0.767 | 0.8707 | 27.9321 |
-| graph | 56 | 0.2679 | 0.375 | 0.375 | 0.4643 | 0.3085 | 0.5057 | 2.3911 |
-| hybrid | 56 | 0.4643 | 0.8036 | 0.601 | 0.7373 | 0.6216 | 0.877 | 9.3232 |
-| auto | 56 | 0.5179 | 0.9464 | 0.6881 | 0.7656 | 0.6761 | 0.968 | 20.3893 |
+| bm25 | 56 | 0.4464 | 0.7143 | 0.507 | 0.5951 | 0.5435 | 0.7299 | 1.9964 |
+| dense | 56 | 0.6607 | 0.9107 | 0.6158 | 0.672 | 0.767 | 0.8707 | 14.5625 |
+| graph | 56 | 0.2679 | 0.375 | 0.375 | 0.4643 | 0.3085 | 0.5057 | 2.0375 |
+| hybrid | 56 | 0.4643 | 0.8036 | 0.601 | 0.7373 | 0.6216 | 0.877 | 8.7036 |
+| auto | 56 | 0.5179 | 0.9464 | 0.6881 | 0.7656 | 0.6761 | 0.968 | 21.3893 |
 
 ### Retrieval by query type (EvRecall@10)
 
@@ -51,13 +51,14 @@ Queries: 61; index: 29 documents, 1533 chunks; embedding: sentence-transformers/
 
 | config | n | accuracy | false_abstention | abstention_recall | citation_precision | pipeline_evidence_recall | latency_ms_median |
 |---|---|---|---|---|---|---|---|
-| full | 61 | 0.9508 | 0.0179 | 1.0 | 0.5827 | 0.801 | 524.9 |
-| no_router | 61 | 0.918 | 0.0179 | 1.0 | 0.5409 | 0.7813 | 532.8 |
-| no_decompose | 61 | 0.7541 | 0.0179 | 0.6 | 0.5545 | 0.7477 | 350.7 |
+| full_llm_gpt-oss-120b | 61 | 1.0 | 0.0 | 1.0 | 0.7242 | 0.7903 | 505.1 |
+| full | 61 | 1.0 | 0.0 | 1.0 | 0.5842 | 0.7837 | 497.1 |
+| no_router | 61 | 0.9508 | 0.0 | 1.0 | 0.5223 | 0.7349 | 485.7 |
+| no_decompose | 61 | 0.8033 | 0.0 | 0.6 | 0.5625 | 0.737 | 259.4 |
 | no_verify | 61 | 1.0 | 0.0 | 1.0 | 0.578 | 0.7837 | 37.5 |
-| bm25_only | 61 | 0.9016 | 0.0179 | 1.0 | 0.5279 | 0.7111 | 492.9 |
-| dense_only | 61 | 0.8934 | 0.0179 | 1.0 | 0.563 | 0.7358 | 530.0 |
-| no_xbrl | 61 | 0.5574 | 0.1429 | 1.0 | 0.3836 | 0.6712 | 628.7 |
+| bm25_only | 61 | 0.9508 | 0.0 | 1.0 | 0.572 | 0.6742 | 423.7 |
+| dense_only | 61 | 0.9426 | 0.0 | 1.0 | 0.5708 | 0.6691 | 422.8 |
+| no_xbrl | 61 | 0.5574 | 0.1429 | 1.0 | 0.3629 | 0.6597 | 519.4 |
 
 ### Accuracy by query type
 
@@ -66,27 +67,31 @@ Queries: 61; index: 29 documents, 1533 chunks; embedding: sentence-transformers/
 | contradiction | bm25_only | 16 | 1.0 | 1.0 |
 | contradiction | dense_only | 16 | 1.0 | 1.0 |
 | contradiction | full | 16 | 1.0 | 1.0 |
+| contradiction | full_llm_gpt-oss-120b | 16 | 1.0 | 1.0 |
 | contradiction | no_decompose | 16 | 1.0 | 1.0 |
 | contradiction | no_router | 16 | 1.0 | 1.0 |
 | contradiction | no_verify | 16 | 1.0 | 1.0 |
 | contradiction | no_xbrl | 16 | 0.5 | 1.0 |
-| lookup | bm25_only | 16 | 0.8125 | 0.5312 |
-| lookup | dense_only | 16 | 0.8125 | 0.5521 |
-| lookup | full | 16 | 0.8125 | 0.599 |
-| lookup | no_decompose | 16 | 0.8125 | 0.599 |
-| lookup | no_router | 16 | 0.8125 | 0.5469 |
+| lookup | bm25_only | 16 | 1.0 | 0.4479 |
+| lookup | dense_only | 16 | 1.0 | 0.4688 |
+| lookup | full | 16 | 1.0 | 0.5677 |
+| lookup | full_llm_gpt-oss-120b | 16 | 1.0 | 0.5677 |
+| lookup | no_decompose | 16 | 1.0 | 0.5677 |
+| lookup | no_router | 16 | 0.9375 | 0.4948 |
 | lookup | no_verify | 16 | 1.0 | 0.5677 |
-| lookup | no_xbrl | 16 | 0.3125 | 0.3177 |
-| multi_hop | bm25_only | 9 | 1.0 | 0.6566 |
-| multi_hop | dense_only | 9 | 0.8889 | 0.7175 |
-| multi_hop | full | 9 | 1.0 | 0.6439 |
-| multi_hop | no_decompose | 9 | 0.3333 | 0.4233 |
-| multi_hop | no_router | 9 | 1.0 | 0.6847 |
+| lookup | no_xbrl | 16 | 0.3125 | 0.2865 |
+| multi_hop | bm25_only | 9 | 1.0 | 0.5751 |
+| multi_hop | dense_only | 9 | 0.8889 | 0.5175 |
+| multi_hop | full | 9 | 1.0 | 0.5921 |
+| multi_hop | full_llm_gpt-oss-120b | 9 | 1.0 | 0.6333 |
+| multi_hop | no_decompose | 9 | 0.3333 | 0.4122 |
+| multi_hop | no_router | 9 | 1.0 | 0.555 |
 | multi_hop | no_verify | 9 | 1.0 | 0.5921 |
 | multi_hop | no_xbrl | 9 | 0.4444 | 0.4053 |
 | relationship | bm25_only | 5 | 0.6 | 0.4 |
 | relationship | dense_only | 5 | 0.7 | 0.3 |
 | relationship | full | 5 | 1.0 | 1.0 |
+| relationship | full_llm_gpt-oss-120b | 5 | 1.0 | 1.0 |
 | relationship | no_decompose | 5 | 1.0 | 1.0 |
 | relationship | no_router | 5 | 0.8 | 0.8 |
 | relationship | no_verify | 5 | 1.0 | 1.0 |
@@ -94,20 +99,23 @@ Queries: 61; index: 29 documents, 1533 chunks; embedding: sentence-transformers/
 | semantic | bm25_only | 5 | 0.8 | 0.8 |
 | semantic | dense_only | 5 | 0.8 | 1.0 |
 | semantic | full | 5 | 1.0 | 1.0 |
+| semantic | full_llm_gpt-oss-120b | 5 | 1.0 | 1.0 |
 | semantic | no_decompose | 5 | 1.0 | 1.0 |
 | semantic | no_router | 5 | 0.8 | 1.0 |
 | semantic | no_verify | 5 | 1.0 | 1.0 |
 | semantic | no_xbrl | 5 | 1.0 | 1.0 |
 | temporal | bm25_only | 5 | 1.0 | 0.6825 |
-| temporal | dense_only | 5 | 1.0 | 0.6825 |
+| temporal | dense_only | 5 | 1.0 | 0.5625 |
 | temporal | full | 5 | 1.0 | 0.6952 |
+| temporal | full_llm_gpt-oss-120b | 5 | 1.0 | 0.6952 |
 | temporal | no_decompose | 5 | 0.2 | 0.4959 |
-| temporal | no_router | 5 | 1.0 | 0.7683 |
+| temporal | no_router | 5 | 1.0 | 0.6483 |
 | temporal | no_verify | 5 | 1.0 | 0.6952 |
-| temporal | no_xbrl | 5 | 0.4 | 0.5708 |
+| temporal | no_xbrl | 5 | 0.4 | 0.5422 |
 | unanswerable | bm25_only | 5 | 1.0 | None |
 | unanswerable | dense_only | 5 | 1.0 | None |
 | unanswerable | full | 5 | 1.0 | None |
+| unanswerable | full_llm_gpt-oss-120b | 5 | 1.0 | None |
 | unanswerable | no_decompose | 5 | 0.6 | None |
 | unanswerable | no_router | 5 | 1.0 | None |
 | unanswerable | no_verify | 5 | 1.0 | None |

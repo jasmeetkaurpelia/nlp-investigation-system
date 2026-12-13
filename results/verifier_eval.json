@@ -10,15 +10,15 @@
  },
  "full_verifier": {
   "n": 96,
-  "accuracy": 0.8333,
+  "accuracy": 0.9167,
   "unsupported_precision": 1.0,
-  "unsupported_recall": 0.8,
-  "unsupported_f1": 0.8889,
+  "unsupported_recall": 0.9,
+  "unsupported_f1": 0.9474,
   "accuracy_by_kind": {
    "entity": 1.0,
    "fabricated": 1.0,
    "number": 1.0,
-   "period": 0.0,
+   "period": 0.5,
    "supported": 1.0,
    "wrong_cite": 1.0
   }

@@ -84,7 +84,19 @@ def generate_llm(llm, query: str, evidence: list[dict], computed: list[dict], co
         user += f"\n\nDetected conflicts:\n{conflicts_note}"
     r = llm.chat([{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}])
     d = parse_json(r["text"])
+    if not d["claims"] and d.get("answer"):
+        # small models often ignore the JSON format: fall back to one claim per answer sentence, citing the
+        # evidence ids mentioned in it (or all evidence) so the verifier can still check every sentence
+        d["json_ok"] = False
+        all_ids = [e["eid"] for e in evidence] + [c["cid"] for c in computed]
+        for s in split_sentences(re.sub(r"[{}\[\]\"]", " ", d["answer"]) if d["answer"].lstrip().startswith("{") else d["answer"]):
+            ids = re.findall(r"\b[EC]\d+\b", s) or all_ids
+            d["claims"].append({"text": re.sub(r"\s*\[?\b[EC]\d+\b\]?", "", s).strip(), "evidence": [i for i in ids if i.startswith("E")],
+                                "type": "fact"})
+    else:
+        d["json_ok"] = True
     d["llm"] = {k: r.get(k) for k in ("latency_s", "prompt_tokens", "completion_tokens", "model", "cached")}
+    d["llm"]["json_ok"] = d["json_ok"]
     return d
 
 

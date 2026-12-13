@@ -270,7 +270,18 @@ class Investigator:
                 gaps = []
                 break
             t = time.perf_counter()
-            verdicts = self.verifier.verify(gen["claims"], evidence, computed)
+            verdicts = self.verifier.verify(gen["claims"], evidence, computed, ctx_ids)
+            if use_llm and gen.get("llm") and not any(v["status"] == "supported" for v in verdicts) \
+                    and (any(r.get("claim") for r in resolved) or computed):
+                # graceful degradation: every LLM claim failed verification, but verified structured results
+                # exist -> answer with the deterministic extractive generator instead of abstaining
+                ext = generate_extractive(query, ctx, resolved, computed, report_c.get("conflicts", []), c2e,
+                                          allow_sentences=not lookup_plan)
+                ext_verdicts = self.verifier.verify(ext["claims"], evidence, computed, ctx_ids)
+                if any(v["status"] == "supported" for v in ext_verdicts):
+                    trace.append({"generator_fallback": "extractive", "rejected_llm_claims": [v["reason"] for v in verdicts]})
+                    gen = {**ext, "llm": {**gen["llm"], "fallback_to_extractive": True}}
+                    verdicts = ext_verdicts
             timings["verification_ms"] = round(1000 * (time.perf_counter() - t), 1)
             gaps = coverage(plan, resolved, verdicts, intent["label"])
             bad = [v for v in verdicts if v["status"] == "unsupported"]

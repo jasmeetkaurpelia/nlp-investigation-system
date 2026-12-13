@@ -1,0 +1,5 @@
+max_context_chunks,answer_accuracy,latency_ms_median,latency_ms_p90,prompt_tokens_mean
+2,0.5333,1726.9,6237.9,1265.2
+4,0.6,1823.6,2611.7,2004.1
+8,0.5333,2099.7,56055.0,3198.9
+12,0.6,393.2,174061.3,2821.3

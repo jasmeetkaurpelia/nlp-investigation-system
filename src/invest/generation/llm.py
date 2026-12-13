@@ -17,29 +17,39 @@ class LLMQuotaExceeded(RuntimeError):
 
 
 class LLM:
+    # provider prefixes: "ollama:qwen2.5:3b" (local, free, no limits), "cerebras:gpt-oss-120b";
+    # no prefix = the provider configured in config.yaml (Groq)
+    PROVIDERS = {"ollama": ("http://localhost:11434/v1", None), "cerebras": ("https://api.cerebras.ai/v1", "CEREBRAS_API_KEY")}
+
     def __init__(self, cfg: dict, model: str | None = None):
         c = cfg["llm"]
         self.model = model or c["model"]
         self.base_url, self.temperature, self.max_tokens = c["base_url"], c["temperature"], c["max_tokens"]
         self.cache = Path(c["cache_dir"])
         self.cache.mkdir(parents=True, exist_ok=True)
-        key = os.environ.get(c["api_key_env"], "")
+        self.provider, self.api_model, key_env = "groq", self.model, c["api_key_env"]
+        prefix = self.model.split(":", 1)[0]
+        if prefix in self.PROVIDERS:
+            self.provider, self.api_model = prefix, self.model.split(":", 1)[1]
+            self.base_url, key_env = self.PROVIDERS[prefix]
+        key = os.environ.get(key_env, "") if key_env else "ollama"
         if not key:
-            raise RuntimeError(f"Environment variable {c['api_key_env']} not set")
+            raise RuntimeError(f"Environment variable {key_env} not set")
         from openai import OpenAI
 
-        self.client = OpenAI(api_key=key, base_url=self.base_url)
+        self.client = OpenAI(api_key=key, base_url=self.base_url, timeout=600)
 
     def chat(self, messages: list[dict], max_tokens: int | None = None, use_cache: bool = True) -> dict:
-        payload = {"model": self.model, "messages": messages, "temperature": self.temperature,
+        payload = {"model": self.api_model, "messages": messages, "temperature": self.temperature,
                    "max_tokens": max_tokens or self.max_tokens}
-        h = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:24]
+        cache_key = {**payload, "provider": self.provider}
+        h = hashlib.sha256(json.dumps(cache_key if self.provider != "groq" else payload, sort_keys=True).encode()).hexdigest()[:24]
         f = self.cache / f"{h}.json"
         if use_cache and f.exists():
             out = json.loads(f.read_text())
             out["cached"] = True
             return out
-        extra = {"reasoning_effort": "low"} if "gpt-oss" in self.model else {}
+        extra = {"reasoning_effort": "low"} if "gpt-oss" in self.api_model and self.provider != "ollama" else {}
         for attempt in range(6):
             try:
                 t0 = time.perf_counter()

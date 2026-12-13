@@ -26,7 +26,7 @@ from invest.evaluation import chunk_relevant
 from invest.nlu.nli import get_nli
 from invest.pipeline import fmt_value
 from invest.store import KnowledgeBase
-from invest.verification.verifier import Verifier, claim_numbers
+from invest.verification.verifier import Verifier, claim_numbers, fiscal_years
 from invest.text import matches_number, numbers
 
 METRIC_TXT = {"revenue": "total revenue", "net_income": "net income", "operating_income": "operating income",
@@ -87,6 +87,7 @@ def run(items, decide):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--llm", action="store_true")
+    ap.add_argument("--llm-model", help="model for the self-check baseline (default: config llm.model)")
     ap.add_argument("--config")
     a = ap.parse_args()
     cfg = load_config(a.config)
@@ -116,14 +117,14 @@ def main():
     if a.llm:
         from invest.generation.llm import maybe_llm
 
-        llm = maybe_llm(cfg)
+        llm = maybe_llm(cfg, a.llm_model)
         if llm:
             def self_check(it):
                 r = llm.chat([{"role": "system", "content": "Answer only 'yes' or 'no'."},
                               {"role": "user", "content": f"Evidence:\n{it['evidence']['text'][:2500]}\n\nClaim: {it['claim']}\n"
                                                           "Is the claim fully supported by the evidence?"}], max_tokens=200)
                 return "supported" if r["text"].strip().lower().startswith("yes") else "unsupported"
-            systems["llm_self_check"] = self_check
+            systems[f"llm_self_check ({llm.model})"] = self_check
     out = {"n_items": len(items), "kinds": {k: sum(i["kind"] == k for i in items) for k in sorted({i["kind"] for i in items})}}
     for name, fn in systems.items():
         print("running", name)

@@ -67,3 +67,44 @@ def test_number_matching_scales():
     assert matches_number(391035e6, [391035.0])     # table 'in millions'
     assert matches_number(391.0e9, [391.035e9], 0.005)
     assert not matches_number(391035e6, [383285.0])
+
+
+def test_verifier_numeric_claims_not_vetoed_by_nli_and_period_binding():
+    from invest.verification.verifier import Verifier
+
+    class AlwaysContradict:  # simulates the observed NLI failure mode on number-heavy passages
+        def predict(self, pairs):
+            return [{"entailment": 0.05, "contradiction": 0.9, "neutral": 0.05} for _ in pairs]
+
+    ev = {"E1": {"text": "Apple Inc. reported total revenue of $416,161 million for fiscal year 2025 (period 2024-09-29 to "
+                         "2025-09-27), per 10-K filed 2026-10-31.\nApple Inc. reported total revenue of $391,035 million for "
+                         "fiscal year 2024 (period 2023-10-01 to 2024-09-28), per 10-K filed 2025-10-31.", "company": "Apple Inc."}}
+    v = Verifier(AlwaysContradict())
+    ok = v.verify_claim({"text": "Apple's total revenue for fiscal 2025 was $416,161 million.", "evidence": ["E1"]}, ev)
+    assert ok["status"] == "supported"
+    wrong_year = v.verify_claim({"text": "Apple's total revenue for fiscal 2026 was $416,161 million.", "evidence": ["E1"]}, ev)
+    assert wrong_year["status"] == "unsupported" and wrong_year["reason"] == "period_mismatch"
+    wrong_num = v.verify_claim({"text": "Apple's total revenue for fiscal 2025 was $440,000 million.", "evidence": ["E1"]}, ev)
+    assert wrong_num["reason"] == "numeric_mismatch"
+    ev["E2"] = {"text": "Microsoft Corporation reported net income of $101,832 million for fiscal year 2025.", "company": "Microsoft Corporation"}
+    rep = v.verify_claim({"text": "Microsoft's net income was $101,832 million in fiscal 2025.", "evidence": ["E1"]}, ev, context_ids=["E1", "E2"])
+    assert rep["status"] == "supported" and rep["checks"]["numbers"]["citation_repaired"] == ["E2"]
+
+
+def test_table_column_period_binding():
+    from invest.verification.verifier import Verifier, table_column_years
+
+    text = "Years Ended\nSeptember 26, 2026 | September 27, 2025 | September 28, 2024\nNet sales:\nTotal net sales | 478,834 | 416,161 | 391,035"
+    lines = text.split("\n")
+    assert table_column_years(lines, 3, 416161e6) == [2025]
+    t2 = "2026 | Change | 2025 | Change | 2024\nTotal net sales | 478,834 | 15 | 416,161 | 6 | 391,035".split("\n")
+    assert table_column_years(t2, 1, 391035e6) == [2024]
+
+    class Neutral:
+        def predict(self, pairs):
+            return [{"entailment": 0.1, "contradiction": 0.1, "neutral": 0.8} for _ in pairs]
+
+    ev = {"E1": {"text": text, "company": "Apple Inc."}}
+    v = Verifier(Neutral())
+    assert v.verify_claim({"text": "Apple's total net sales for fiscal 2025 were $416,161 million.", "evidence": ["E1"]}, ev)["status"] == "supported"
+    assert v.verify_claim({"text": "Apple's total net sales for fiscal 2026 were $416,161 million.", "evidence": ["E1"]}, ev)["reason"] == "period_mismatch"

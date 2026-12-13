@@ -1,6 +1,6 @@
 {"claim": "Apple Inc.'s total revenue for fiscal 2026 was $478,834 million.", "label": "supported", "kind": "supported", "evidence_file": "AAPL_10-K_2026-09-26.htm", "pred": "supported"}
 {"claim": "Apple Inc.'s total revenue for fiscal 2026 was $512,352 million.", "label": "unsupported", "kind": "number", "evidence_file": "AAPL_10-K_2026-09-26.htm", "pred": "unsupported"}
-{"claim": "Apple Inc.'s total revenue for fiscal 2026 was $416,161 million.", "label": "unsupported", "kind": "period", "evidence_file": "AAPL_10-K_2026-09-26.htm", "pred": "supported"}
+{"claim": "Apple Inc.'s total revenue for fiscal 2026 was $416,161 million.", "label": "unsupported", "kind": "period", "evidence_file": "AAPL_10-K_2026-09-26.htm", "pred": "unsupported"}
 {"claim": "Apple Inc.'s total revenue for fiscal 2026 was $331,839 million.", "label": "unsupported", "kind": "entity", "evidence_file": "AAPL_10-K_2026-09-26.htm", "pred": "unsupported"}
 {"claim": "Apple Inc.'s total revenue for fiscal 2026 was $478,834 million.", "label": "unsupported", "kind": "wrong_cite", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "unsupported"}
 {"claim": "Apple Inc. announced a merger with Alphabet Inc. in fiscal 2026.", "label": "unsupported", "kind": "fabricated", "evidence_file": "AAPL_10-K_2026-09-26.htm", "pred": "unsupported"}
@@ -24,25 +24,25 @@
 {"claim": "Apple Inc. announced a merger with Alphabet Inc. in fiscal 2025.", "label": "unsupported", "kind": "fabricated", "evidence_file": "AAPL_10-K_2025-09-27.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation's total revenue for fiscal 2026 was $331,839 million.", "label": "supported", "kind": "supported", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "supported"}
 {"claim": "Microsoft Corporation's total revenue for fiscal 2026 was $315,247 million.", "label": "unsupported", "kind": "number", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "unsupported"}
-{"claim": "Microsoft Corporation's total revenue for fiscal 2026 was $281,724 million.", "label": "unsupported", "kind": "period", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "supported"}
+{"claim": "Microsoft Corporation's total revenue for fiscal 2026 was $281,724 million.", "label": "unsupported", "kind": "period", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation's total revenue for fiscal 2026 was $215,938 million.", "label": "unsupported", "kind": "entity", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation's total revenue for fiscal 2026 was $331,839 million.", "label": "unsupported", "kind": "wrong_cite", "evidence_file": "TSLA_10-K_2024-12-31.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation announced a merger with Alphabet Inc. in fiscal 2026.", "label": "unsupported", "kind": "fabricated", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation's net income for fiscal 2026 was $133,749 million.", "label": "supported", "kind": "supported", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "supported"}
 {"claim": "Microsoft Corporation's net income for fiscal 2026 was $143,111 million.", "label": "unsupported", "kind": "number", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "unsupported"}
-{"claim": "Microsoft Corporation's net income for fiscal 2026 was $101,832 million.", "label": "unsupported", "kind": "period", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "supported"}
+{"claim": "Microsoft Corporation's net income for fiscal 2026 was $101,832 million.", "label": "unsupported", "kind": "period", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation's net income for fiscal 2026 was $132,175 million.", "label": "unsupported", "kind": "entity", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation's net income for fiscal 2026 was $133,749 million.", "label": "unsupported", "kind": "wrong_cite", "evidence_file": "NVDA_10-K_2025-01-26.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation announced a merger with Alphabet Inc. in fiscal 2026.", "label": "unsupported", "kind": "fabricated", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation's diluted earnings per share for fiscal 2026 was $17.95 per share.", "label": "supported", "kind": "supported", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "supported"}
 {"claim": "Microsoft Corporation's diluted earnings per share for fiscal 2026 was $16.16 per share.", "label": "unsupported", "kind": "number", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "unsupported"}
-{"claim": "Microsoft Corporation's diluted earnings per share for fiscal 2026 was $13.64 per share.", "label": "unsupported", "kind": "period", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "supported"}
+{"claim": "Microsoft Corporation's diluted earnings per share for fiscal 2026 was $13.64 per share.", "label": "unsupported", "kind": "period", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation's diluted earnings per share for fiscal 2026 was $8.98 per share.", "label": "unsupported", "kind": "entity", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation's diluted earnings per share for fiscal 2026 was $17.95 per share.", "label": "unsupported", "kind": "wrong_cite", "evidence_file": "AAPL_10-K_2026-09-26.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation announced a merger with Intel Corporation in fiscal 2026.", "label": "unsupported", "kind": "fabricated", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation's operating income for fiscal 2025 was $128,528 million.", "label": "supported", "kind": "supported", "evidence_file": "MSFT_10-K_2025-06-30.htm", "pred": "supported"}
 {"claim": "Microsoft Corporation's operating income for fiscal 2025 was $122,102 million.", "label": "unsupported", "kind": "number", "evidence_file": "MSFT_10-K_2025-06-30.htm", "pred": "unsupported"}
-{"claim": "Microsoft Corporation's operating income for fiscal 2025 was $109,433 million.", "label": "unsupported", "kind": "period", "evidence_file": "MSFT_10-K_2025-06-30.htm", "pred": "supported"}
+{"claim": "Microsoft Corporation's operating income for fiscal 2025 was $109,433 million.", "label": "unsupported", "kind": "period", "evidence_file": "MSFT_10-K_2025-06-30.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation's operating income for fiscal 2025 was $133,050 million.", "label": "unsupported", "kind": "entity", "evidence_file": "MSFT_10-K_2025-06-30.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation's operating income for fiscal 2025 was $128,528 million.", "label": "unsupported", "kind": "wrong_cite", "evidence_file": "NVDA_8-K_2026-08-26_ex99.htm", "pred": "unsupported"}
 {"claim": "Microsoft Corporation announced a merger with Intel Corporation in fiscal 2025.", "label": "unsupported", "kind": "fabricated", "evidence_file": "MSFT_10-K_2025-06-30.htm", "pred": "unsupported"}
@@ -54,19 +54,19 @@
 {"claim": "NVIDIA Corporation announced a merger with Alphabet Inc. in fiscal 2026.", "label": "unsupported", "kind": "fabricated", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "unsupported"}
 {"claim": "NVIDIA Corporation's net income for fiscal 2026 was $120,067 million.", "label": "supported", "kind": "supported", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "supported"}
 {"claim": "NVIDIA Corporation's net income for fiscal 2026 was $108,060 million.", "label": "unsupported", "kind": "number", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "unsupported"}
-{"claim": "NVIDIA Corporation's net income for fiscal 2026 was $72,880 million.", "label": "unsupported", "kind": "period", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "supported"}
+{"claim": "NVIDIA Corporation's net income for fiscal 2026 was $72,880 million.", "label": "unsupported", "kind": "period", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "unsupported"}
 {"claim": "NVIDIA Corporation's net income for fiscal 2026 was $133,749 million.", "label": "unsupported", "kind": "entity", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "unsupported"}
 {"claim": "NVIDIA Corporation's net income for fiscal 2026 was $120,067 million.", "label": "unsupported", "kind": "wrong_cite", "evidence_file": "TSLA_10-K_2025-12-31.htm", "pred": "unsupported"}
 {"claim": "NVIDIA Corporation announced a merger with Intel Corporation in fiscal 2026.", "label": "unsupported", "kind": "fabricated", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "unsupported"}
 {"claim": "NVIDIA Corporation's diluted earnings per share for fiscal 2026 was $4.90 per share.", "label": "supported", "kind": "supported", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "supported"}
 {"claim": "NVIDIA Corporation's diluted earnings per share for fiscal 2026 was $5.63 per share.", "label": "unsupported", "kind": "number", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "unsupported"}
-{"claim": "NVIDIA Corporation's diluted earnings per share for fiscal 2026 was $2.94 per share.", "label": "unsupported", "kind": "period", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "supported"}
+{"claim": "NVIDIA Corporation's diluted earnings per share for fiscal 2026 was $2.94 per share.", "label": "unsupported", "kind": "period", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "unsupported"}
 {"claim": "NVIDIA Corporation's diluted earnings per share for fiscal 2026 was $8.98 per share.", "label": "unsupported", "kind": "entity", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "unsupported"}
 {"claim": "NVIDIA Corporation's diluted earnings per share for fiscal 2026 was $4.90 per share.", "label": "unsupported", "kind": "wrong_cite", "evidence_file": "AAPL_10-K_2025-09-27.htm", "pred": "unsupported"}
 {"claim": "NVIDIA Corporation announced a merger with Intel Corporation in fiscal 2026.", "label": "unsupported", "kind": "fabricated", "evidence_file": "NVDA_10-K_2026-01-25.htm", "pred": "unsupported"}
 {"claim": "NVIDIA Corporation's operating income for fiscal 2025 was $81,453 million.", "label": "supported", "kind": "supported", "evidence_file": "NVDA_10-K_2025-01-26.htm", "pred": "supported"}
 {"claim": "NVIDIA Corporation's operating income for fiscal 2025 was $73,308 million.", "label": "unsupported", "kind": "number", "evidence_file": "NVDA_10-K_2025-01-26.htm", "pred": "unsupported"}
-{"claim": "NVIDIA Corporation's operating income for fiscal 2025 was $32,972 million.", "label": "unsupported", "kind": "period", "evidence_file": "NVDA_10-K_2025-01-26.htm", "pred": "supported"}
+{"claim": "NVIDIA Corporation's operating income for fiscal 2025 was $32,972 million.", "label": "unsupported", "kind": "period", "evidence_file": "NVDA_10-K_2025-01-26.htm", "pred": "unsupported"}
 {"claim": "NVIDIA Corporation's operating income for fiscal 2025 was $133,050 million.", "label": "unsupported", "kind": "entity", "evidence_file": "NVDA_10-K_2025-01-26.htm", "pred": "unsupported"}
 {"claim": "NVIDIA Corporation's operating income for fiscal 2025 was $81,453 million.", "label": "unsupported", "kind": "wrong_cite", "evidence_file": "MSFT_10-K_2026-06-30.htm", "pred": "unsupported"}
 {"claim": "NVIDIA Corporation announced a merger with Alphabet Inc. in fiscal 2025.", "label": "unsupported", "kind": "fabricated", "evidence_file": "NVDA_10-K_2025-01-26.htm", "pred": "unsupported"}

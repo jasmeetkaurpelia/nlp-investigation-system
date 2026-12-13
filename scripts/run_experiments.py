@@ -224,7 +224,7 @@ def exp_context(cfg, args):
     for n in (2, 4, 8, 12):
         c = copy.deepcopy(cfg)
         c["llm"]["max_context_chunks"] = n
-        inv = Investigator(c)
+        inv = Investigator(c, llm_model=args.context_model)
         if inv.llm is None:
             print("context experiment needs the LLM (set GROQ_API_KEY)")
             return
@@ -237,12 +237,14 @@ def exp_llm(cfg, args):
     sub = llm_subset()[: (20 if args.quick else None)]
     inv = Investigator(cfg, use_llm=False)
     rows.append({"generator": "extractive (no LLM)", **answer_accuracy(inv, use_llm=False, subset=sub)})
-    for model in ("openai/gpt-oss-20b", "openai/gpt-oss-120b"):
+    for model in args.models:
         inv = Investigator(cfg, llm_model=model)
         if inv.llm is None:
-            print("LLM experiment needs GROQ_API_KEY")
-            break
-        rows.append({"generator": model, **answer_accuracy(inv, use_llm=True, subset=sub)})
+            print(f"skipping {model}: LLM not available (key missing / server not running)")
+            continue
+        acc = answer_accuracy(inv, use_llm=True, subset=sub)
+        rows.append({"generator": model, **acc})
+        save_csv("exp_llm_size", rows)  # save after each model (long local runs)
     save_csv("exp_llm_size", rows)
 
 
@@ -252,6 +254,9 @@ def main():
     ap.add_argument("which", choices=["chunk", "embedding", "depth", "index", "context", "llm", "all"])
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--config")
+    ap.add_argument("--models", nargs="*", default=["openai/gpt-oss-120b", "ollama:qwen2.5:3b"],
+                    help="generators for the 'llm' experiment, e.g. openai/gpt-oss-20b ollama:qwen2.5:3b cerebras:gpt-oss-120b")
+    ap.add_argument("--context-model", help="model for the 'context' experiment (default: config llm.model)")
     args = ap.parse_args()
     cfg = load_config(args.config)
     Q = json.loads((ROOT / "eval" / "queries.json").read_text())
