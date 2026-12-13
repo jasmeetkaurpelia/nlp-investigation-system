@@ -1,0 +1,62 @@
+"""Thin OpenAI-compatible chat client (Groq by default; also works with OpenAI or a local
+Ollama server via base_url). Adds: on-disk response cache (reproducible evaluation and
+no repeated API cost), retries with exponential back-off (free-tier rate limits), and
+latency / token accounting for experiment G."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import time
+from pathlib import Path
+
+
+class LLM:
+    def __init__(self, cfg: dict, model: str | None = None):
+        c = cfg["llm"]
+        self.model = model or c["model"]
+        self.base_url, self.temperature, self.max_tokens = c["base_url"], c["temperature"], c["max_tokens"]
+        self.cache = Path(c["cache_dir"])
+        self.cache.mkdir(parents=True, exist_ok=True)
+        key = os.environ.get(c["api_key_env"], "")
+        if not key:
+            raise RuntimeError(f"Environment variable {c['api_key_env']} not set")
+        from openai import OpenAI
+
+        self.client = OpenAI(api_key=key, base_url=self.base_url)
+
+    def chat(self, messages: list[dict], max_tokens: int | None = None, use_cache: bool = True) -> dict:
+        payload = {"model": self.model, "messages": messages, "temperature": self.temperature,
+                   "max_tokens": max_tokens or self.max_tokens}
+        h = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:24]
+        f = self.cache / f"{h}.json"
+        if use_cache and f.exists():
+            out = json.loads(f.read_text())
+            out["cached"] = True
+            return out
+        extra = {"reasoning_effort": "low"} if "gpt-oss" in self.model else {}
+        for attempt in range(6):
+            try:
+                t0 = time.perf_counter()
+                r = self.client.chat.completions.create(**payload, extra_body=extra or None)
+                out = {"text": r.choices[0].message.content or "", "latency_s": round(time.perf_counter() - t0, 3),
+                       "prompt_tokens": getattr(r.usage, "prompt_tokens", None),
+                       "completion_tokens": getattr(r.usage, "completion_tokens", None), "model": self.model,
+                       "cached": False}
+                f.write_text(json.dumps(out))
+                return out
+            except Exception as e:  # rate limit / transient
+                wait = min(60, 2 ** attempt * 2)
+                print(f"LLM error ({type(e).__name__}: {str(e)[:120]}), retrying in {wait}s")
+                time.sleep(wait)
+        raise RuntimeError("LLM call failed after retries")
+
+
+def maybe_llm(cfg: dict, model: str | None = None):
+    if not cfg["llm"].get("enabled", True):
+        return None
+    try:
+        return LLM(cfg, model)
+    except Exception as e:
+        print("LLM disabled:", e)
+        return None

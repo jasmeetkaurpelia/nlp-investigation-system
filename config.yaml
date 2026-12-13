@@ -1,0 +1,54 @@
+# Final configuration. Every non-obvious value is justified by an experiment in
+# results/ (see docs/technical_report.md, section "Resource-constrained optimisation").
+data_dir: data
+index_dir: data/index
+
+chunking:
+  size_words: 250        # experiment G: chunk size sweep
+  overlap_words: 40
+
+embedding:
+  model: sentence-transformers/all-MiniLM-L6-v2   # experiment G: embedding model comparison
+  index_type: hnsw       # flat (exact) | hnsw (approximate); experiment G
+  hnsw_m: 32
+  ef_search: 64
+  batch_size: 32
+
+retrieval:
+  top_k: 8               # experiment G: retrieval depth
+  candidate_k: 50        # candidates per retriever before fusion
+  rrf_k: 60              # reciprocal rank fusion constant (Cormack et al., 2009)
+  bm25_k1: 1.5
+  bm25_b: 0.75
+  reranker: null         # optional: cross-encoder/ms-marco-MiniLM-L-6-v2
+
+nli:
+  model: cross-encoder/nli-deberta-v3-xsmall
+
+ner:
+  spacy_model: en_core_web_sm
+
+intent:
+  model_dir: models/intent-distilbert
+  base_model: distilbert-base-uncased
+
+llm:
+  enabled: true
+  base_url: https://api.groq.com/openai/v1
+  model: openai/gpt-oss-20b
+  api_key_env: GROQ_API_KEY
+  temperature: 0.0
+  max_tokens: 900
+  max_context_chunks: 8   # experiment G: context length
+  cache_dir: .cache/llm
+
+verification:
+  entail_threshold: 0.5
+  max_rounds: 2
+  numeric_tolerance: 0.005   # 0.5 % relative tolerance for numeric agreement
+
+dedup:
+  num_perm: 128
+  bands: 32
+  shingle_size: 5
+  near_dup_threshold: 0.8

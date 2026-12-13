@@ -1,0 +1,43 @@
+chunking:
+  overlap_words: 40
+  size_words: 250
+data_dir: data
+dedup:
+  bands: 32
+  near_dup_threshold: 0.8
+  num_perm: 128
+  shingle_size: 5
+embedding:
+  batch_size: 32
+  ef_search: 64
+  hnsw_m: 32
+  index_type: hnsw
+  model: lsa
+index_dir: data/index
+intent:
+  base_model: distilbert-base-uncased
+  model_dir: models/intent-distilbert
+llm:
+  api_key_env: GROQ_API_KEY
+  base_url: https://api.groq.com/openai/v1
+  cache_dir: .cache/llm
+  enabled: false
+  max_context_chunks: 8
+  max_tokens: 900
+  model: openai/gpt-oss-20b
+  temperature: 0.0
+ner:
+  spacy_model: en_core_web_sm
+nli:
+  model: lexical
+retrieval:
+  bm25_b: 0.75
+  bm25_k1: 1.5
+  candidate_k: 50
+  reranker: null
+  rrf_k: 60
+  top_k: 8
+verification:
+  entail_threshold: 0.5
+  max_rounds: 2
+  numeric_tolerance: 0.005
