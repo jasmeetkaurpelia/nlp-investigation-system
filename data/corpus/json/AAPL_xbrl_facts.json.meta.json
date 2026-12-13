@@ -1,0 +1,9 @@
+{
+  "company": "Apple Inc.",
+  "ticker": "AAPL",
+  "cik": 320193,
+  "source": "SEC EDGAR",
+  "form": "XBRL companyfacts",
+  "doc_type": "financial_data",
+  "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json"
+}

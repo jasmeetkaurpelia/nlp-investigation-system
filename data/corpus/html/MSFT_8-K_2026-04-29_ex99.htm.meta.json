@@ -1,0 +1,11 @@
+{
+  "company": "Microsoft Corporation",
+  "ticker": "MSFT",
+  "cik": 789019,
+  "source": "SEC EDGAR",
+  "form": "8-K EX-99",
+  "doc_type": "earnings_release",
+  "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526191457/msft-ex99_1.htm",
+  "accession": "0001193125-26-191457",
+  "filing_date": "2026-04-29"
+}

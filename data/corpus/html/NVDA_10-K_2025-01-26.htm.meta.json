@@ -1,0 +1,12 @@
+{
+  "company": "NVIDIA Corporation",
+  "ticker": "NVDA",
+  "cik": 1045810,
+  "source": "SEC EDGAR",
+  "form": "10-K",
+  "doc_type": "annual_report",
+  "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+  "accession": "0001045810-25-000023",
+  "filing_date": "2025-02-26",
+  "period_end": "2025-01-26"
+}

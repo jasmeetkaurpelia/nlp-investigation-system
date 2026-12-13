@@ -1,0 +1,9 @@
+{
+  "company": "Tesla, Inc.",
+  "ticker": "TSLA",
+  "cik": 1318605,
+  "source": "SEC EDGAR",
+  "form": "XBRL companyfacts",
+  "doc_type": "financial_data",
+  "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001318605.json"
+}

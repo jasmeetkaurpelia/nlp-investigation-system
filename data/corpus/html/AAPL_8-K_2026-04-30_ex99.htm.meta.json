@@ -1,0 +1,11 @@
+{
+  "company": "Apple Inc.",
+  "ticker": "AAPL",
+  "cik": 320193,
+  "source": "SEC EDGAR",
+  "form": "8-K EX-99",
+  "doc_type": "earnings_release",
+  "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000011/a8-kex991q2202603282026.htm",
+  "accession": "0000320193-26-000011",
+  "filing_date": "2026-04-30"
+}

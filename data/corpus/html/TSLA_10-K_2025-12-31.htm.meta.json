@@ -1,0 +1,12 @@
+{
+  "company": "Tesla, Inc.",
+  "ticker": "TSLA",
+  "cik": 1318605,
+  "source": "SEC EDGAR",
+  "form": "10-K",
+  "doc_type": "annual_report",
+  "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+  "accession": "0001628280-26-003952",
+  "filing_date": "2026-01-29",
+  "period_end": "2025-12-31"
+}

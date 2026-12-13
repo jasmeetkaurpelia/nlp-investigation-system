@@ -1,0 +1,12 @@
+{
+  "company": "Apple Inc.",
+  "ticker": "AAPL",
+  "cik": 320193,
+  "source": "SEC EDGAR",
+  "form": "10-K",
+  "doc_type": "annual_report",
+  "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+  "accession": "0000320193-25-000079",
+  "filing_date": "2025-10-31",
+  "period_end": "2025-09-27"
+}

@@ -1,0 +1,12 @@
+{
+  "company": "Microsoft Corporation",
+  "ticker": "MSFT",
+  "cik": 789019,
+  "source": "SEC EDGAR",
+  "form": "10-K",
+  "doc_type": "annual_report",
+  "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+  "accession": "0001193125-26-323660",
+  "filing_date": "2026-07-29",
+  "period_end": "2026-06-30"
+}
