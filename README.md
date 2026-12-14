@@ -1,20 +1,36 @@
 # Intelligent Multi-Document Investigation System (Financial Intelligence)
 
-An NLP application that investigates heterogeneous financial documents (SEC 10-K annual reports,
-earnings press releases, XBRL financial data, and investigation memos). It connects evidence across
-sources, answers multi-step questions with source references, detects contradictions, and tells
-them apart from differences in period, entity, scope or terminology. Before answering, it checks
-its own claims against the evidence.
+An NLP system for investigating heterogeneous financial documents: SEC 10-K annual reports, earnings press
+releases, XBRL financial data and investigation memos. It answers multi-step questions with source references,
+separates **supported facts, inferences, conflicts, explained differences, missing information and uncertainty**,
+tells genuine contradictions apart from differences in period, entity, scope or terminology, and verifies its own
+claims before answering, abstaining when the evidence is insufficient.
 
-> Domain: **financial intelligence**. Data: public SEC EDGAR filings (Apple, Microsoft, NVIDIA, Tesla)
-> plus clearly labelled **synthetic** investigation memos with planted test cases.
+> Corpus: public SEC EDGAR filings of Apple, Microsoft, NVIDIA and Tesla (29 documents), plus clearly labelled
+> **synthetic** investigation memos with planted test cases. See `docs/DATASET.md`.
+> Technical report: **`docs/technical_report.md`** · AI usage: **`docs/AI_USAGE.md`**
+
+## Key results (61 evaluation questions, `results/summary.md`)
+
+| | Result |
+|---|---|
+| Retrieval: adaptive router vs best single method | Hit@5 **0.946** vs 0.911 (dense); nDCG@10 **0.968** vs 0.871 |
+| End-to-end accuracy, full system (gpt-oss-120b / extractive) | **1.000 / 1.000**; correct abstention 5/5 |
+| Text only (structured XBRL data hidden), the honest difficulty | **0.557** |
+| Without decomposition: multi-hop / temporal | 0.333 / 0.200 (vs 1.0) |
+| Contradiction typing F1 (system / naive / NLI-only) | **1.00** / 0.33 / 0.40 |
+| Claim verifier F1 for unsupported claims (system / NLI-only / numeric-only) | **0.947** / 0.909 / 0.750; never rejects a true claim |
+| Intent classifier, unseen phrasings (DistilBERT / TF-IDF / rules) | **0.907** / 0.704 / 0.690 |
+
+The report explains why perfect scores need careful interpretation: structured data, a small evaluation set, and
+synthetic contradictions.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
   subgraph Ingestion [A. Document processing - incremental]
-    P[Parsers: HTML / PDF / JSON / DOCX / TXT / CSV] --> D[Exact + MinHash-LSH near-dup]
+    P[Parsers: HTML / PDF / JSON / DOCX / TXT / CSV] --> D[SHA-256 + MinHash-LSH dedup]
     D --> C[Classifier: rules + TF-IDF centroid]
     C --> K[Sentence-aware chunking]
     K --> N[NER spaCy + entity linking + relation & claim extraction]
@@ -27,96 +43,123 @@ flowchart LR
   PL --> R[Adaptive router: weighted RRF + metadata filters]
   I1 & I2 & I3 --> R
   R --> RS[Resolve structured claims per sub-query]
-  RS --> CB[Combine: compare / growth / margin / sum]
-  RS --> CA[Contradiction analysis: entity/period/scope/terminology]
-  CB & CA --> G[Grounded generation: LLM with citations or extractive]
-  G --> V[Verifier: citation + numeric + period + entity + NLI]
+  RS --> CB[Combine in code: compare / growth / margin / sum]
+  RS --> CA[Contradiction analysis: entity → period → scope → value]
+  CB & CA --> G[Generation: gpt-oss-120b with citations, or extractive]
+  G --> V[Verifier: citation + numbers + period binding + entity + NLI]
   V -- gaps / unsupported --> R
   V --> OUT[Report: facts / inferences / conflicts / explained differences / missing / uncertainty]
 ```
 
-| Requirement | Where |
-|---|---|
-| A. ≥3 formats, classification, dedup, NER + relations, metadata, incremental | `src/invest/ingestion/*`, `src/invest/store.py` |
-| B. lexical + semantic + graph retrieval, adaptive routing, BM25 from scratch | `src/invest/retrieval/*` |
-| C. intent classification (fine-tuned), NLI/contradiction, semantic similarity, NER, relations | `src/invest/nlu/*`, `scripts/train_intent.py` |
-| D. decomposition, multi-retrieval, combination | `src/invest/reasoning/decompose.py`, `src/invest/pipeline.py` |
-| E. contradiction typing and the separated report | `src/invest/reasoning/contradictions.py`, `claims.py` |
-| F. claim verification, corrective retrieval, abstention, independent evaluation | `src/invest/verification/verifier.py`, `scripts/eval_verifier.py` |
-| G. chunk size, embedding model, depth, flat vs HNSW, context length, LLM size, latency | `scripts/run_experiments.py` |
-| Evaluation (≥50 queries, baselines, ablation, failure analysis) | `scripts/build_eval.py`, `scripts/run_eval.py`, `eval/`, `results/` |
+| Requirement | Code | Evidence |
+|---|---|---|
+| A. ≥3 formats, classification, dedup, NER + relations, metadata, incremental | `src/invest/ingestion/*`, `src/invest/store.py` | `results/ingestion_eval.json` |
+| B. lexical + semantic + graph retrieval, adaptive routing, **BM25 from scratch** | `src/invest/retrieval/*` | `results/retrieval_by_strategy.csv` |
+| C. fine-tuned intent classifier, NLI, semantic similarity, NER, relations | `src/invest/nlu/*`, `scripts/train_intent.py` | `results/intent_results_*.json` |
+| D. decomposition, multi-retrieval, combination | `src/invest/reasoning/decompose.py`, `src/invest/pipeline.py` | `no_decompose` ablation |
+| E. contradiction typing, separated report | `src/invest/reasoning/contradictions.py`, `claims.py` | `results/contradiction_component.json` |
+| F. claim verification, corrective retrieval, abstention, independent evaluation | `src/invest/verification/verifier.py`, `scripts/eval_verifier.py` | `results/verifier_eval.json` |
+| G. chunk size, embeddings, depth, flat vs HNSW, context, LLM size, latency | `scripts/run_experiments.py` | `results/exp_*.csv` |
 
 ## Installation
 
-Requires Python 3.11 (3.10–3.12 work). CPU only; about 3 GB disk for models and packages.
+Python 3.11 or 3.12, CPU only, about 3 GB of disk for packages and models.
 
-```bash
-git clone <this repo> && cd nlp-investigation-system
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+**Windows (PowerShell)**
+```powershell
+git clone https://github.com/jasmeetkaurpelia/nlp-investigation-system.git
+cd nlp-investigation-system
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm
-cp .env.example .env      # then put your GROQ_API_KEY (free at console.groq.com) and SEC user agent in it
+Copy-Item .env.example .env      # optional: put your free Groq key (console.groq.com) into .env
+```
+**Linux / macOS:** the same, with `source .venv/bin/activate` and `cp .env.example .env`.
+
+**The LLM is optional.** Without a key, the system writes extractive answers. Retrieval, reasoning, contradiction
+analysis and verification always run locally. `.env` is read automatically. For a **local** LLM instead of Groq,
+install [Ollama](https://ollama.com), run `ollama pull qwen2.5:3b`, and pass `--llm-model ollama:qwen2.5:3b`
+(scripts) or select a model in the app.
+
+## Quick start (the corpus is included in the repository)
+
+```powershell
+python scripts/build_index.py        # ~1-2 min: parse, dedup, classify, chunk, NER, embed -> data/index/
+python scripts/train_intent.py       # ~2 min on CPU: fine-tunes DistilBERT -> models/intent-distilbert/
+streamlit run app/streamlit_app.py   # open http://localhost:8501
+```
+Ask a single question from the command line:
+```powershell
+python scripts/ask.py "Which company had higher net income in fiscal 2025, NVIDIA or Tesla?"
+python scripts/ask.py "Do the investigation memo and the SEC filings agree on Tesla's net income?" --no-llm
 ```
 
-The LLM is optional. Without `GROQ_API_KEY`, the system runs fully locally and writes extractive
-answers. Retrieval, reasoning, contradiction analysis and verification never need the API.
+## Reproduce everything
 
-## Run everything (reproducible order)
-
-```bash
-# 1. data (≈2 min). The SEC requires a User-Agent with a contact e-mail.
+```powershell
+# data (only needed to rebuild the corpus; the SEC requires a User-Agent with a contact e-mail)
 python scripts/download_sec.py --user-agent "Firstname Lastname you@uni.de"
 python scripts/make_memos.py                 # synthetic memos + data/memos_ground_truth.json
+python scripts/build_eval.py                 # eval/queries.json (61 questions) + manual_verification.csv
 
-# 2. evaluation set (built from XBRL + memo ground truth, cross-checked against filing text)
-python scripts/build_eval.py                 # -> eval/queries.json, eval/manual_verification.csv
+python scripts/build_index.py
+python scripts/train_intent.py
+python -m pytest tests -q                    # 8 unit tests
 
-# 3. index + intent model
-python scripts/build_index.py                # -> data/index/
-python scripts/train_intent.py               # -> models/intent-distilbert, results/intent_results_*.json
-
-# 4. evaluation
-set -a; source .env; set +a                  # load the API key (Windows: set GROQ_API_KEY=...)
-python scripts/run_eval.py --llm             # retrieval, answers, ablations -> results/summary.md
-python scripts/eval_verifier.py --llm        # independent verifier evaluation
-python scripts/eval_ingestion.py             # classification, dedup, relations, incremental cost
-python scripts/run_experiments.py all        # section G experiments (+ plots)
-python -m pytest tests -q                    # unit tests (BM25 formula, MinHash, claims, contradiction logic)
-
-# 5. application
-streamlit run app/streamlit_app.py
+python scripts/run_eval.py --llm             # retrieval, end-to-end, ablations -> results/summary.md
+python scripts/eval_verifier.py --llm --llm-model ollama:qwen2.5:3b
+python scripts/eval_ingestion.py
+python scripts/run_experiments.py chunk       # also: embedding, depth, index, context, llm (see --help)
 ```
+LLM responses are cached in `.cache/llm/`, so re-runs cost no API tokens. On Groq's free tier, one full LLM
+evaluation uses about 180k of the 200k daily tokens per model. Set `$env:HF_HUB_OFFLINE = "1"` to skip
+Hugging Face update checks once the models are downloaded.
 
 ## Using the application
-- **Ask**: type any question. The answer comes with separate panels for supported facts, inferences,
-  conflicts, explained differences, missing information and uncertainty. Every fact cites its source
-  file, section or page. Expanders show claim verification, the evidence chunks and the reasoning trace.
-- **Compare retrieval strategies**: BM25, dense, graph, fixed hybrid and adaptive results side by side,
-  including the BM25 per-term contributions and the router's weights and filters.
-- **Upload documents**: add HTML/PDF/JSON/DOCX/TXT/CSV files incrementally. The app shows the
-  classification, near-duplicate warnings and extracted entities.
-- **Corpus**: document metadata and entity-graph relations.
+- **Ask:** any question. The answer is followed by panels for supported facts (with file, section or page),
+  inferences (with formula), conflicting evidence, differences explained (period / scope / entity / terminology),
+  missing information and uncertainty. Expanders show the claim verification, every evidence chunk, and the
+  reasoning trace (intent, plan, sub-queries, router weights and filters, timings).
+- **Compare retrieval strategies:** BM25 (with per-term score contributions), dense, graph, fixed hybrid and adaptive,
+  side by side.
+- **Upload documents:** HTML, PDF, JSON, DOCX, TXT/MD or CSV, added **incrementally**, showing the classification,
+  near-duplicate warnings and extracted entities.
+- **Corpus:** document metadata and entity-graph relations.
 
-## Configuration
-All settings live in `config.yaml`. The chosen values are justified by the experiments in `results/`
-(see `docs/technical_report.md`). Models used:
+Example questions: *"How did Tesla's net income change from fiscal 2024 to fiscal 2025?"* · *"Of the companies that
+rely on TSMC, which had the highest revenue in fiscal 2026?"* · *"Who had the better net margin in fiscal 2025,
+Tesla or Microsoft?"* · *"What does NVIDIA say about export controls?"* · *"What was Intel's revenue in fiscal 2024?"*
+(should abstain).
 
-| Component | Model | Why |
+## Configuration (`config.yaml`)
+The final values were chosen by experiments (report, Section 9): chunks of **400 words / 66 overlap**,
+**all-MiniLM-L6-v2** embeddings, **HNSW** (M 32, ef 64), **top-k 5**, RRF k 60, LLM **openai/gpt-oss-120b**
+(temperature 0), NLI `cross-encoder/nli-deberta-v3-xsmall`, MinHash 128 permutations / 32 bands / threshold 0.8.
+
+| Component | Model | Trained here? |
 |---|---|---|
-| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` (22M) | best quality/latency on CPU in our comparison |
-| Intent classifier | `distilbert-base-uncased`, fine-tuned | see report; baselines: rules, TF-IDF+LR |
-| NLI | `cross-encoder/nli-deberta-v3-xsmall` | cross-encoder, small, MNLI-trained |
-| NER | spaCy `en_core_web_sm` | fast CPU NER at ingestion time |
-| LLM (optional) | Groq `openai/gpt-oss-20b` (vs `gpt-oss-120b`) | answer writing only; size compared in experiment G |
+| Intent classifier | `distilbert-base-uncased` | **fine-tuned** (`scripts/train_intent.py`) |
+| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` | pretrained |
+| NLI | `cross-encoder/nli-deberta-v3-xsmall` | pretrained |
+| NER | spaCy `en_core_web_sm` | pretrained |
+| Generator (optional) | Groq `openai/gpt-oss-120b`, or local `ollama:qwen2.5:3b` | API / local |
+
+**Implemented from scratch:** BM25 with an incremental inverted index, MinHash + LSH, weighted RRF and the router,
+claim extraction and contradiction typing, the planner and the computed combinations, the verifier logic (including
+table-column period binding), the fine-tuning loop (plain PyTorch), and all evaluation metrics.
 
 ## Repository layout
 ```
-src/invest/      ingestion/ retrieval/ nlu/ reasoning/ generation/ verification/ pipeline.py store.py evaluation.py
-scripts/         download_sec, make_memos, build_index, train_intent, build_eval, run_eval, eval_verifier, eval_ingestion, run_experiments
-app/             streamlit_app.py
-data/corpus/     html/ json/ pdf/  (+ .meta.json provenance sidecars)      docs/DATASET.md describes the data
-eval/            queries.json (61 queries), manual_verification.csv
-results/         all metrics, CSVs, plots, per-query outputs
-docs/            technical_report.md, AI_USAGE.md, DATASET.md
-tests/           unit tests + fictional fixture corpus generator
+src/invest/        ingestion/ retrieval/ nlu/ reasoning/ generation/ verification/  pipeline.py store.py evaluation.py config.py
+scripts/           download_sec, make_memos, build_eval, build_index, train_intent, ask,
+                   run_eval, eval_verifier, eval_ingestion, run_experiments
+app/               streamlit_app.py
+data/corpus/       html/ json/ pdf/   (+ .meta.json provenance per file)    data/memos_ground_truth.json
+eval/              queries.json (61 questions, references, evidence), manual_verification.csv
+results/           final metrics, per-question outputs, experiment CSVs and plots
+results_history/   earlier runs kept as evidence for the failure analysis (verifier before its fix)
+docs/              technical_report.md, DATASET.md, AI_USAGE.md
+tests/             unit tests + generator for a fictional fixture corpus
 ```
+Not in the repository (rebuilt by the commands above): `data/index/`, `models/`, `data/raw/`, `.cache/`.

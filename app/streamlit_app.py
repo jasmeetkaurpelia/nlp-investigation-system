@@ -37,7 +37,8 @@ def get_investigator(llm_model: str):
 
 with st.sidebar:
     st.header("Settings")
-    llm_model = st.selectbox("LLM (Groq)", ["openai/gpt-oss-20b", "openai/gpt-oss-120b"], index=0)
+    llm_model = st.selectbox("LLM", ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "ollama:qwen2.5:3b"], index=0,
+                             help="Groq cloud models need GROQ_API_KEY in .env; 'ollama:' models run locally (Ollama must be running)")
     inv = get_investigator(llm_model)
     use_llm = st.toggle("Use LLM for answer writing", value=inv.llm is not None, disabled=inv.llm is None,
                         help="Off = extractive answers (no API). Retrieval, reasoning and verification are local either way.")

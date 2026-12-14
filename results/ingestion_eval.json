@@ -17,27 +17,27 @@
   "replace_1pct": {
    "minhash_recall": 1.0,
    "exact_hash_recall": 0.0,
-   "ms_per_query": 36.5
+   "ms_per_query": 36.9
   },
   "replace_5pct": {
    "minhash_recall": 0.0,
    "exact_hash_recall": 0.0,
-   "ms_per_query": 37.3
+   "ms_per_query": 244.7
   },
   "replace_10pct": {
    "minhash_recall": 0.0,
    "exact_hash_recall": 0.0,
-   "ms_per_query": 39.1
+   "ms_per_query": 236.8
   },
   "replace_20pct": {
    "minhash_recall": 0.0,
    "exact_hash_recall": 0.0,
-   "ms_per_query": 40.1
+   "ms_per_query": 254.6
   },
   "replace_40pct": {
    "minhash_recall": 0.0,
    "exact_hash_recall": 0.0,
-   "ms_per_query": 111.8
+   "ms_per_query": 289.9
   },
   "false_positive_pairs_among_distinct_docs": 0,
   "jaccard_distinct_docs": {
@@ -67,11 +67,11 @@
   "total_edges": 11,
   "missed": [],
   "edge_types": {
-   "partner": 3,
-   "customer": 1,
-   "supplier": 3,
+   "acquired": 2,
    "invested_in": 2,
-   "acquired": 2
+   "supplier": 3,
+   "partner": 3,
+   "customer": 1
   },
   "sample_extracted_edges_for_manual_precision_check": [
    [
@@ -132,9 +132,14 @@
   ]
  },
  "incremental": {
-  "add_one_document_s": 1.98,
-  "result_status": "exact_duplicate",
-  "near_duplicates": null,
+  "add_one_document_s": 24.11,
+  "result_status": "added",
+  "near_duplicates": [
+   [
+    "30c61d447106",
+    1.0
+   ]
+  ],
   "note": "compare with full build time printed by build_index.py"
  }
 }

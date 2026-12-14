@@ -104,7 +104,10 @@ def main():
     newdoc = next(p for p in files if p.suffix == ".htm")
     # genuinely NEW content (an HTML comment would be stripped by the parser -> exact duplicate, which the
     # dedup correctly rejects); here one new paragraph is appended so the document is new but near-duplicate
-    raw = newdoc.read_bytes() + b"<p>Incremental ingestion test: this paragraph was appended to create a new document version.</p>"
+    para = b"<p>Incremental ingestion test: this paragraph was added to create a new document version.</p>"
+    orig = newdoc.read_bytes()
+    i = orig.lower().rfind(b"</body>")
+    raw = orig[:i] + para + orig[i:] if i >= 0 else orig + para   # inside <body>, so the parser keeps it
     t0 = time.perf_counter()
     r = kb.add_file(newdoc, raw=raw, name="incremental_test_" + newdoc.name)
     out["incremental"] = {"add_one_document_s": round(time.perf_counter() - t0, 2), "result_status": r["status"],
