@@ -1,6 +1,6 @@
 # Technical Report: Intelligent Multi-Document Investigation System for Financial Filings
 
-**Author:** [Name], [Matriculation number] · **Course:** Natural Language Processing, WS 2026 · **Repository:** https://github.com/jasmeetkaurpelia/nlp-investigation-system
+**Author:** Jasmeet Kaur, 100008047 · **Course:** Natural Language Processing, WS 2026 · **Repository:** https://github.com/jasmeetkaurpelia/nlp-investigation-system
 
 All numbers in this report come from runs on the author's laptop (CPU only), stored in `results/`.
 Earlier runs that motivated changes are kept in `results_history/`. Development was AI-assisted; see `docs/AI_USAGE.md`.
