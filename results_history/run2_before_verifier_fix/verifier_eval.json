@@ -1,0 +1,56 @@
+{
+ "n_items": 96,
+ "kinds": {
+  "entity": 16,
+  "fabricated": 16,
+  "number": 16,
+  "period": 16,
+  "supported": 16,
+  "wrong_cite": 16
+ },
+ "full_verifier": {
+  "n": 96,
+  "accuracy": 0.8333,
+  "unsupported_precision": 1.0,
+  "unsupported_recall": 0.8,
+  "unsupported_f1": 0.8889,
+  "accuracy_by_kind": {
+   "entity": 1.0,
+   "fabricated": 1.0,
+   "number": 1.0,
+   "period": 0.0,
+   "supported": 1.0,
+   "wrong_cite": 1.0
+  }
+ },
+ "nli_only": {
+  "n": 96,
+  "accuracy": 0.8333,
+  "unsupported_precision": 0.8333,
+  "unsupported_recall": 1.0,
+  "unsupported_f1": 0.9091,
+  "accuracy_by_kind": {
+   "entity": 1.0,
+   "fabricated": 1.0,
+   "number": 1.0,
+   "period": 1.0,
+   "supported": 0.0,
+   "wrong_cite": 1.0
+  }
+ },
+ "numeric_only": {
+  "n": 96,
+  "accuracy": 0.6667,
+  "unsupported_precision": 1.0,
+  "unsupported_recall": 0.6,
+  "unsupported_f1": 0.75,
+  "accuracy_by_kind": {
+   "entity": 1.0,
+   "fabricated": 0.0,
+   "number": 1.0,
+   "period": 0.0,
+   "supported": 1.0,
+   "wrong_cite": 1.0
+  }
+ }
+}

@@ -35,7 +35,8 @@ Q = None
 def save_csv(name, rows):
     OUT.mkdir(exist_ok=True)
     with open(OUT / f"{name}.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        fields = list(dict.fromkeys(k for r in rows for k in r))  # union: LLM rows have extra columns
+        w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
     print(f"-> results/{name}.csv")

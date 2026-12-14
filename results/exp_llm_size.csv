@@ -1,2 +1,4 @@
-generator,answer_accuracy,pipeline_ms_median,pipeline_ms_p90,prompt_tokens_mean
-extractive (no LLM),1.0,192.1,713.7,
+generator,answer_accuracy,pipeline_ms_median,pipeline_ms_p90,prompt_tokens_mean,llm_call_s_median,llm_call_s_p90,json_format_ok,n_llm_calls,served_from_cache
+extractive (no LLM),1.0,186.7,708.1,,,,,,
+openai/gpt-oss-120b,1.0,275.5,416.7,2982.8,20.88,26.32,1.0,20,20
+ollama:qwen2.5:3b,0.75,223.7,10167.2,3281.0,2.49,6.89,0.9,20,20
