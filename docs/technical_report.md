@@ -513,6 +513,7 @@ multi-hop 0.44, temporal 0.4, contradiction 0.5.
 | 8 | NVIDIA press releases not downloaded initially | exhibit file naming differs per filer | **Fixed** (download script) |
 | 9 | LLM context experiment only on the 3B model | free-tier daily token quota (HTTP 429, "tokens per day") | Constraint documented; a quota error now aborts the experiment instead of silently degrading |
 | 10 | Intent errors, e.g. "What company did Microsoft acquire in 2023?" → multi_hop | genuinely ambiguous between relationship and look-up | Softened by feature-based planning |
+| 11 | False textual contradictions between *different* companies' revenue sentences (NLI p = 0.99), found in an app test with the false-premise question "Why does Tesla have more revenue than NVIDIA?" (the answer itself correctly rejected the premise) | textual NLI check lacked the entity rule used for numeric claims | **Fixed**: structured facts excluded, different entities never compared (scored metrics unaffected) |
 
 **Example of a corrected failure (#2).** Question: *"How much revenue did Microsoft report for fiscal year 2026?"*
 In the first version, the sentence "Revenue increased $19.2 billion or 16%" yielded the claim

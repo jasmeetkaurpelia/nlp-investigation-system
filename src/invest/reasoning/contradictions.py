@@ -128,13 +128,28 @@ def analyse(claims: list[dict], chunk_meta: dict[str, dict], focus_entities: lis
 
 
 def textual_conflicts(sentences: list[tuple[str, str]], nli, max_pairs: int = 30, threshold: float = 0.85) -> list[dict]:
-    """sentences: [(chunk_id, sentence)]. NLI on lexically related sentence pairs from different chunks."""
+    """sentences: [(chunk_id, sentence)]. NLI on lexically related QUALITATIVE sentence pairs from different documents.
+
+    The same ordered logic as for numeric claims is applied BEFORE NLI is trusted (added after a false-conflict
+    failure: NLI scored 'Tesla revenue was $X' vs 'NVIDIA revenue was $Y' as a contradiction with p=0.99):
+      * structured XBRL fact sentences are excluded - numeric facts are handled by the claim analysis;
+      * pairs about different entities are never compared;
+      * pairs about different years are reported as period differences, not contradictions."""
+    from ..ingestion.entities import _ALIAS_RE, canonical
+
+    def ents(t):
+        return {canonical(m.group(1)) for m in _ALIAS_RE.finditer(t)}
+
+    sentences = [(c, s) for c, s in sentences if "XBRL concept" not in s]
     pairs = []
     toks = [set(tokenize(s)) for _, s in sentences]
+    E = [ents(s) for _, s in sentences]
     for i in range(len(sentences)):
         for j in range(i + 1, len(sentences)):
             if sentences[i][0].split(":")[0] == sentences[j][0].split(":")[0]:
                 continue
+            if E[i] and E[j] and E[i] != E[j]:
+                continue  # different entities: not comparable
             ov = len(toks[i] & toks[j]) / max(1, min(len(toks[i]), len(toks[j])))
             if ov >= 0.5:
                 pairs.append((ov, i, j))

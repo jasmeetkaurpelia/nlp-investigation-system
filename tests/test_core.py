@@ -108,3 +108,20 @@ def test_table_column_period_binding():
     v = Verifier(Neutral())
     assert v.verify_claim({"text": "Apple's total net sales for fiscal 2025 were $416,161 million.", "evidence": ["E1"]}, ev)["status"] == "supported"
     assert v.verify_claim({"text": "Apple's total net sales for fiscal 2026 were $416,161 million.", "evidence": ["E1"]}, ev)["reason"] == "period_mismatch"
+
+
+def test_textual_conflicts_respect_entity_and_structured_facts():
+    from invest.reasoning.contradictions import textual_conflicts
+
+    class AlwaysContradict:
+        def predict(self, pairs):
+            return [{"contradiction": 0.99, "entailment": 0.0, "neutral": 0.01} for _ in pairs]
+
+    sents = [("a:1", "Tesla, Inc. reported total revenue of $94,827 million for fiscal year 2025, per 10-K (XBRL concept Revenues)."),
+             ("b:1", "NVIDIA Corporation reported total revenue of $215,938 million for fiscal year 2026, per 10-K (XBRL concept Revenues)."),
+             ("c:1", "Tesla, Inc. expects production capacity to expand significantly next year."),
+             ("d:1", "NVIDIA Corporation expects production capacity to expand significantly next year.")]
+    assert textual_conflicts(sents, AlwaysContradict()) == []      # different entities / structured facts never compared
+    same = [("c:1", "Tesla, Inc. expects production capacity to expand next year."),
+            ("e:1", "Tesla, Inc. does not expect production capacity to expand next year.")]
+    assert textual_conflicts(same, AlwaysContradict())[0]["label"] == "textual_contradiction"
