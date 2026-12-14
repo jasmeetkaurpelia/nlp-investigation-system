@@ -110,19 +110,20 @@ the perturbed copies.
 forms ("Apple", "AAPL", "Apple Inc." → *Apple Inc.*), which connects evidence across documents in the graph.
 Relations (acquired, invested_in, supplier, customer, partner, competitor) are extracted with trigger patterns
 between two organisations, or between the filer and an organisation in first-person sentences ("we acquired …").
-- **First version:** all 6 planted relations recovered, but only **[⚠ FILL: ≈8/40]** sampled edges correct out of 54.
+- **First version:** all 6 planted relations recovered, but on manual inspection only **8 of 40 sampled edges (20%)** were correct, out of 54 extracted.
   spaCy labelled products, programmes and acronyms as organisations ("ESPP", "FSD", "Siri AI", "Standing General
   Order"), and the word "customers" alone triggered relations.
 - **Fix:** an argument-type filter (gazetteer, legal suffix, or 2–4 capitalised words without
   product/plan/document words) plus stricter triggers.
-- **After the fix:** 11 edges, still 6/6 planted relations recovered, **[⚠ FILL: N/11]** correct on manual inspection.
+- **After the fix:** 11 edges, still 6/6 planted relations recovered, **9/11 (82%)** correct on manual inspection (wrong: *NVIDIA acquired Hugging Face*, which was an investment, and *Activision Blizzard partner OpenAI*).
   This trades recall (single-word unknown companies such as "Lenovo" are now dropped) for precision.
 
 **Metadata and incremental ingestion.**
 - Every chunk stores file, section, page, company, document type, fiscal years, entities, structured claims and relations.
 - All indexes are append-only: BM25 statistics are sums, FAISS supports `add`, and the graph supports new edges.
-  A document is added without rebuilding, in **[⚠ FILL from ingestion_eval.json after re-run: x s]**, versus 58.9 s
-  for a full build at 400-word chunks.
+  A new version of a 10-K (~180 chunks) was added without rebuilding in **24.1 s**, most of it a cold start (loading the
+  embedding and NER models) plus NER on one long filing. A full build of all 29 documents takes 58.9 s. The new version
+  was also correctly flagged as a near-duplicate of the original (estimated Jaccard 1.0).
 - An earlier test appended only an HTML comment to an existing file. The parser strips comments, so the system
   correctly rejected the copy as an **exact duplicate**: the deduplication compares content, not bytes.
 
@@ -454,7 +455,10 @@ RRF k 60 · gpt-oss-120b, temperature 0 · NLI deberta-v3-xsmall · MinHash 128/
 
 **Reference answers** are computed directly from the XBRL JSON and the memo ground-truth file, independently of
 the system. All 16 numeric look-up references were found verbatim in the 10-K text (automatic cross-check).
-**[⚠ FILL: N] references were checked by hand** against the original SEC filings (`eval/manual_verification.csv`).
+**10 references, covering every question type (look-ups for all four companies, EPS, growth, comparison, net margin,
+two contradictions), were checked by hand against the original SEC filings: 10/10 confirmed** (`eval/manual_verification.csv`,
+with the table and row for each value). The manual check found that NVIDIA's own 10-K states net income as 55.6% of
+revenue, matching the system's computed margin independently.
 Relevant evidence is defined per query as (file prefix, required strings), and a retrieved chunk is relevant if it matches.
 
 **Metrics:**
@@ -504,7 +508,7 @@ multi-hop 0.44, temporal 0.4, contradiction 0.5.
 | 3 | 3 correct look-ups rejected (extractive, run 2) | same NLI veto as #1 | **Fixed** |
 | 4 | Text only: 11/16 look-ups wrong or abstained | 10-K tables have no period in the row; MD&A states changes, not levels; chunks cut tables from their headers | **Open**: needs table-structure parsing |
 | 5 | Relations like "ESPP customer NVIDIA" (≈20% precision) | spaCy ORG on products and acronyms; broad trigger words | **Improved** (argument-type filter), recall cost |
-| 6 | "NVIDIA acquired Hugging Face" [⚠ confirm after your check] | trigger "acquisition of" matched an investment context | Open: relation typing needs a classifier |
+| 6 | "NVIDIA acquired Hugging Face" (it was an investment) | trigger "acquisition of" matched an investment context | Open: relation typing needs a classifier |
 | 7 | Wrong-year claims pass the verifier (8/16) | table header in the previous chunk, so the column year is unknown | Open: carry table headers into every chunk |
 | 8 | NVIDIA press releases not downloaded initially | exhibit file naming differs per filer | **Fixed** (download script) |
 | 9 | LLM context experiment only on the 3B model | free-tier daily token quota (HTTP 429, "tokens per day") | Constraint documented; a quota error now aborts the experiment instead of silently degrading |

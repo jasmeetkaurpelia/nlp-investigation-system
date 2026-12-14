@@ -75,8 +75,8 @@ Most problems were found by **running the code on my machine and real data**. Th
   MinHash near-duplicates, per-amount period extraction, contradiction typing, scale-aware number matching, and the
   verifier (NLI must not veto numeric claims; wrong year detected in prose and in tables; citation repair).
 - **Automatic cross-check:** all 16 numeric look-up references occur verbatim in the 10-K text.
-- ⚠ **Manual check:** ___ /10 reference answers verified against the original SEC filings (`eval/manual_verification.csv`, source and section noted).
-- ⚠ **Manual check of the 11 extracted relations:** ___ /11 correct (wrong: ___).
+- **Manual check: 10/10 reference answers verified** against the original SEC filings (Q01, Q03, Q05, Q09, Q13, Q17, Q22, Q28, Q37, Q45; table and row noted in `eval/manual_verification.csv`).
+- **Manual check of relation extraction:** before the precision filter 8/40 sampled edges were correct; after it **9/11** (wrong: NVIDIA *acquired* Hugging Face, which was an investment, and Activision Blizzard *partner* OpenAI).
 - ⚠ **App test:** questions asked, strategy comparison and document upload work (date/time: ___).
 - ⚠ I read and can explain: BM25 (formula, IDF, k1/b), MinHash/LSH probability, RRF, the DistilBERT fine-tuning loop,
   cross-encoder NLI vs bi-encoder, the contradiction decision procedure, the verifier decision logic, HNSW vs exact search.
