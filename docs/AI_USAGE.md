@@ -20,7 +20,7 @@
   - pasting outputs and errors back, which drove most of the corrections listed in Section 4
   - agreeing on the final configuration with the AI, based on the experiment results
   - the manual verification of the reference answers (Section 5, written by me in `eval/manual_verification.csv`)
-  - testing the application, including a false-premise question that revealed a bug (Section 4, #17)
+  - testing the application: a false-premise question and document uploads, which revealed three bugs (Section 4, #17–19)
   - reading the documentation
 - **Not done by me:** I did not edit the source code or the text of the documentation myself. All code changes
   were written by the AI in response to the problems my runs revealed.
@@ -70,17 +70,19 @@ Most problems were found by **running the code on my machine and real data**. Th
 | 15 | A zip I labelled "before fix" actually contained post-fix results | Claude's check of the zip | genuine pre-fix results restored from an earlier upload into `results_history/` |
 | 16 | README commands were Linux-only (`source .env`) | my Windows setup | `.env` loaded automatically; PowerShell commands in README |
 | 17 | False "textual contradictions" between Tesla and NVIDIA revenue sentences (NLI p = 0.99) | **my own app test with a false-premise question** ("Why does Tesla have more revenue than NVIDIA?") | textual NLI check now excludes structured facts and never compares different entities; unit test added. Scored evaluation unaffected (textual conflicts are not part of any metric) |
+| 18 | After fix #17, one remaining false textual contradiction: "$97,690 million" vs "$97.69 billion" (same value, NLI p = 0.90) | my re-test of the same question | sentences with money amounts are left to the numeric claim analysis; unit test extended |
+| 19 | App crashed with a traceback when I uploaded a `.txt` file renamed to `.docx` | my upload test | corrupt or mislabelled files are reported as an error and not added; unit test added |
 
 ## 5. Verification I performed
 - Ran the full pipeline end to end on my laptop: data download, index, intent training, evaluation, ablations,
   verifier evaluation, ingestion evaluation and all experiments.
-- **Unit tests** (9, `tests/test_core.py`): the BM25 score against a hand calculation, incremental vs batch indexing,
+- **Unit tests** (10, `tests/test_core.py`): the BM25 score against a hand calculation, incremental vs batch indexing,
   MinHash near-duplicates, per-amount period extraction, contradiction typing, scale-aware number matching, and the
   verifier (NLI must not veto numeric claims; wrong year detected in prose and in tables; citation repair).
 - **Automatic cross-check:** all 16 numeric look-up references occur verbatim in the 10-K text.
 - **Manual check: 10/10 reference answers verified** against the original SEC filings (Q01, Q03, Q05, Q09, Q13, Q17, Q22, Q28, Q37, Q45; table and row noted in `eval/manual_verification.csv`).
 - **Relation extraction check:** the AI judged the sampled edges (8/40 correct before the precision filter, 9/11 after; wrong: NVIDIA *acquired* Hugging Face, which was an investment, and Activision Blizzard *partner* OpenAI). I reviewed this judgement.
-- **App test (14 Dec 2026, 15:45):** ran the Streamlit app on my laptop and asked *"Of the companies that rely on TSMC, which had the highest revenue in fiscal 2026?"*. Correct answer (Apple), the NVIDIA memo conflict (+6.0%) shown as a conflict, and period/scope differences shown as explained differences.
+- **App test (14 Dec 2026, 15:45):** ran the Streamlit app on my laptop and asked *"Of the companies that rely on TSMC, which had the highest revenue in fiscal 2026?"*. Correct answer (Apple), the NVIDIA memo conflict (+6.0%) shown as a conflict, and period/scope differences shown as explained differences. **Upload test:** the existing Apple memo PDF was rejected as an exact duplicate; a new TXT analyst note was added incrementally (classified `investigation_memo` by the centroid fallback, confidence 0.49), its net-income figure ($150,000 million) was immediately detected as a +13.5% conflict with the SEC value, and its acquisition statement (Beats Electronics) was retrievable as a relationship answer. **False-premise test:** "Why does Tesla have more revenue than NVIDIA?" correctly rejected the premise and noted the fiscal-year mismatch.
 - **Understanding:** I used the AI as a tutor to study the design and the underlying methods (BM25, MinHash/LSH, RRF,
   DistilBERT fine-tuning, cross-encoder NLI, the contradiction procedure, the verifier logic, HNSW vs exact search),
   including a question-and-answer session before submission. My understanding is assessed in the oral examination.

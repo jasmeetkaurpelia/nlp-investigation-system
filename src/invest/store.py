@@ -67,7 +67,11 @@ class KnowledgeBase:
 
     def add_file(self, path: str | Path, raw: bytes | None = None, name: str | None = None, embed: bool = True) -> dict:
         t0 = time.perf_counter()
-        doc = parse_file(path, raw, name)
+        try:
+            doc = parse_file(path, raw, name)
+        except Exception as e:  # corrupt / mislabelled file (e.g. a .txt renamed to .docx): report, never crash
+            return {"file": name or Path(path).name, "status": "error",
+                    "error": f"could not parse file ({type(e).__name__}: {str(e)[:150]})"}
         if doc.doc_id in self.docs:
             return {"file": doc.metadata["file_name"], "status": "exact_duplicate", "duplicate_of": doc.doc_id}
         dd = self.dedup.query(doc.text)

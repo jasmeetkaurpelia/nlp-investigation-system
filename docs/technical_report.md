@@ -1,6 +1,6 @@
 # Technical Report: Intelligent Multi-Document Investigation System for Financial Filings
 
-**Author:** Jasmeet Kaur, 100008047 · **Course:** Natural Language Processing, WS 2026 · **Repository:** https://github.com/jasmeetkaurpelia/nlp-investigation-system
+**Author:** [Name], [Matriculation number] · **Course:** Natural Language Processing, WS 2026 · **Repository:** https://github.com/jasmeetkaurpelia/nlp-investigation-system
 
 All numbers in this report come from runs on the author's laptop (CPU only), stored in `results/`.
 Earlier runs that motivated changes are kept in `results_history/`. Development was AI-assisted; see `docs/AI_USAGE.md`.
@@ -124,6 +124,9 @@ between two organisations, or between the filer and an organisation in first-per
   A new version of a 10-K (~180 chunks) was added without rebuilding in **24.1 s**, most of it a cold start (loading the
   embedding and NER models) plus NER on one long filing. A full build of all 29 documents takes 58.9 s. The new version
   was also correctly flagged as a near-duplicate of the original (estimated Jaccard 1.0).
+- **Live test in the app:** re-uploading an existing memo PDF was rejected as an exact duplicate; a new TXT analyst note
+  stating Apple's FY2026 net income as $150,000 million was added incrementally, and the next question immediately
+  reported it as a +13.5% conflict with the SEC value, next to the planted memo conflict (+8.0%).
 - An earlier test appended only an HTML comment to an existing file. The parser strips comments, so the system
   correctly rejected the copy as an **exact duplicate**: the deduplication compares content, not bytes.
 
@@ -514,6 +517,8 @@ multi-hop 0.44, temporal 0.4, contradiction 0.5.
 | 9 | LLM context experiment only on the 3B model | free-tier daily token quota (HTTP 429, "tokens per day") | Constraint documented; a quota error now aborts the experiment instead of silently degrading |
 | 10 | Intent errors, e.g. "What company did Microsoft acquire in 2023?" → multi_hop | genuinely ambiguous between relationship and look-up | Softened by feature-based planning |
 | 11 | False textual contradictions between *different* companies' revenue sentences (NLI p = 0.99), found in an app test with the false-premise question "Why does Tesla have more revenue than NVIDIA?" (the answer itself correctly rejected the premise) | textual NLI check lacked the entity rule used for numeric claims | **Fixed**: structured facts excluded, different entities never compared (scored metrics unaffected) |
+| 12 | Remaining false textual contradiction between "$97,690 million" and "$97.69 billion" (same value) | NLI mis-reads number formats | **Fixed**: quantitative sentences are only compared by the claim analysis |
+| 13 | App crashed on a `.txt` file renamed `.docx` | no error handling around parsing | **Fixed**: reported as an error, not added |
 
 **Example of a corrected failure (#2).** Question: *"How much revenue did Microsoft report for fiscal year 2026?"*
 In the first version, the sentence "Revenue increased $19.2 billion or 16%" yielded the claim

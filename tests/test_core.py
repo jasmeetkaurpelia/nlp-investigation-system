@@ -122,6 +122,20 @@ def test_textual_conflicts_respect_entity_and_structured_facts():
              ("c:1", "Tesla, Inc. expects production capacity to expand significantly next year."),
              ("d:1", "NVIDIA Corporation expects production capacity to expand significantly next year.")]
     assert textual_conflicts(sents, AlwaysContradict()) == []      # different entities / structured facts never compared
+    money = [("a:1", "In the prior fiscal year (fiscal 2024) revenue was $97,690 million."),
+             ("b:1", "In 2024, we recognized total revenues of $97.69 billion, an increase compared to the prior year.")]
+    assert textual_conflicts(money, AlwaysContradict()) == []      # quantitative sentences are left to the claim analysis
     same = [("c:1", "Tesla, Inc. expects production capacity to expand next year."),
             ("e:1", "Tesla, Inc. does not expect production capacity to expand next year.")]
     assert textual_conflicts(same, AlwaysContradict())[0]["label"] == "textual_contradiction"
+
+
+def test_corrupt_upload_does_not_crash(tmp_path):
+    from invest.config import load_config
+    from invest.store import KnowledgeBase
+
+    cfg = load_config(Path(__file__).resolve().parent / "test_config.yaml")
+    kb = KnowledgeBase(cfg)
+    fake = tmp_path / "note.docx"
+    fake.write_bytes(b"plain text renamed to .docx")
+    assert kb.add_file(fake, embed=False)["status"] == "error"

@@ -141,6 +141,11 @@ def textual_conflicts(sentences: list[tuple[str, str]], nli, max_pairs: int = 30
         return {canonical(m.group(1)) for m in _ALIAS_RE.finditer(t)}
 
     sentences = [(c, s) for c, s in sentences if "XBRL concept" not in s]
+    # sentences stating money amounts are QUANTITATIVE: they are compared by the claim analysis (entity/period/scope/
+    # value), not by NLI, which mis-reads "$97,690 million" vs "$97.69 billion" as a contradiction (p = 0.90)
+    from ..text import MONEY_RE
+
+    sentences = [(c, s) for c, s in sentences if not MONEY_RE.search(s)]
     pairs = []
     toks = [set(tokenize(s)) for _, s in sentences]
     E = [ents(s) for _, s in sentences]

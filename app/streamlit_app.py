@@ -160,6 +160,8 @@ with tab_up:
                 if rep["near_duplicates"]:
                     st.warning(f"Near-duplicate of {rep['near_duplicates']} (MinHash Jaccard estimate)")
                 st.caption(f"Top entities: {rep['top_entities']}")
+            elif rep["status"] == "error":
+                st.error(f"{f.name}: {rep['error']} - not added")
             else:
                 st.warning(f"{f.name}: {rep['status']} (duplicate of {rep.get('duplicate_of')}) - not added")
         if persist:
