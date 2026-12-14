@@ -72,6 +72,7 @@ Most problems were found by **running the code on my machine and real data**. Th
 | 17 | False "textual contradictions" between Tesla and NVIDIA revenue sentences (NLI p = 0.99) | **my own app test with a false-premise question** ("Why does Tesla have more revenue than NVIDIA?") | textual NLI check now excludes structured facts and never compares different entities; unit test added. Scored evaluation unaffected (textual conflicts are not part of any metric) |
 | 18 | After fix #17, one remaining false textual contradiction: "$97,690 million" vs "$97.69 billion" (same value, NLI p = 0.90) | my re-test of the same question | sentences with money amounts are left to the numeric claim analysis; unit test extended |
 | 19 | App crashed with a traceback when I uploaded a `.txt` file renamed to `.docx` | my upload test | corrupt or mislabelled files are reported as an error and not added; unit test added |
+| 20 | The final configuration was meant to use k = 5 and a flat index, but I placed both keys in the wrong section of `config.yaml`, so they were ignored; the evaluated system used k = 8 and HNSW (the commit message "chunk 400, k=5, flat" is therefore inaccurate) | Claude's review of my public repository before submission | config cleaned up to state the evaluated values; report and README corrected to k = 8 with the experimental justification; no re-run needed, because all reported results already used k = 8 |
 
 ## 5. Verification I performed
 - Ran the full pipeline end to end on my laptop: data download, index, intent training, evaluation, ablations,

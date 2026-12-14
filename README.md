@@ -134,7 +134,7 @@ Tesla or Microsoft?"* · *"What does NVIDIA say about export controls?"* · *"Wh
 
 ## Configuration (`config.yaml`)
 The final values were chosen by experiments (report, Section 9): chunks of **400 words / 66 overlap**,
-**all-MiniLM-L6-v2** embeddings, **HNSW** (M 32, ef 64), **top-k 5**, RRF k 60, LLM **openai/gpt-oss-120b**
+**all-MiniLM-L6-v2** embeddings, **HNSW** (M 32, ef 64), **top-k 8**, RRF k 60, LLM **openai/gpt-oss-120b**
 (temperature 0), NLI `cross-encoder/nli-deberta-v3-xsmall`, MinHash 128 permutations / 32 bands / threshold 0.8.
 
 | Component | Model | Trained here? |
@@ -158,7 +158,7 @@ app/               streamlit_app.py
 data/corpus/       html/ json/ pdf/   (+ .meta.json provenance per file)    data/memos_ground_truth.json
 eval/              queries.json (61 questions, references, evidence), manual_verification.csv
 results/           final metrics, per-question outputs, experiment CSVs and plots
-results_history/   earlier runs kept as evidence for the failure analysis (verifier before its fix)
+results_history/   run1_initial_config (250-word chunks, gpt-oss-20b, first verifier) and run2_before_verifier_fix
 docs/              technical_report.md, DATASET.md, AI_USAGE.md
 tests/             unit tests + generator for a fictional fixture corpus
 ```

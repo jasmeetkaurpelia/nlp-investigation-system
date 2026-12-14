@@ -5,19 +5,17 @@ index_dir: data/index
 
 chunking:
   size_words: 400
-  overlap_words: 66        # same ratio as in the chunk experiment (size/6)
-  index_type: flat
-  top_k: 5
+  overlap_words: 66        # experiment G: chunk size sweep (400 ties 600 on accuracy with less context)
 
 embedding:
   model: sentence-transformers/all-MiniLM-L6-v2   # experiment G: embedding model comparison
-  index_type: hnsw       # flat (exact) | hnsw (approximate); experiment G
+  index_type: hnsw       # experiment G: HNSW ef=64 = exact recall, faster than flat; scales to large corpora
   hnsw_m: 32
   ef_search: 64
   batch_size: 32
 
 retrieval:
-  top_k: 8               # experiment G: retrieval depth
+  top_k: 8               # evaluated value; experiment G: accuracy flat for k>=5, recall higher at k=8
   candidate_k: 50        # candidates per retriever before fusion
   rrf_k: 60              # reciprocal rank fusion constant (Cormack et al., 2009)
   bm25_k1: 1.5

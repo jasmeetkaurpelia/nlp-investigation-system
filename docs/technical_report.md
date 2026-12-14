@@ -3,7 +3,7 @@
 **Author:** Jasmeet Kaur, 100008047 · **Course:** Natural Language Processing, WS 2026 · **Repository:** https://github.com/jasmeetkaurpelia/nlp-investigation-system
 
 All numbers in this report come from runs on the author's laptop (CPU only), stored in `results/`.
-Earlier runs that motivated changes are kept in `results_history/`. Development was AI-assisted; see `docs/AI_USAGE.md`.
+Earlier runs are kept in `results_history/` (run 1: initial configuration; run 2: before the verifier fix). Development was AI-assisted; see `docs/AI_USAGE.md`.
 
 ---
 
@@ -397,7 +397,12 @@ The comparison is not at an equal text budget. 400 ties with 600 on accuracy at 
   similarity, while bge is trained for retrieval. Model size does not substitute for training objective.
 
 **Retrieval depth** (`results/exp_retrieval_depth.csv`): answer accuracy rises from k = 1 (0.50) to k = 5 (0.90) and is
-flat afterwards, while evidence recall keeps rising (0.80 at k = 20) and latency grows. **k = 5 was chosen.**
+flat afterwards, while evidence recall keeps rising (0.68 at k = 5, 0.72 at k = 8, 0.80 at k = 20) and latency grows.
+**The evaluated configuration uses k = 8.** It gives the same answer accuracy as k = 5 with higher evidence recall,
+which the verifier and the contradiction analysis profit from, at about +0.1 s median latency (0.39 → 0.50 s).
+k = 5 would be the latency-optimal choice. A planned switch to k = 5 was not applied, because the key was placed in
+the wrong section of `config.yaml`; this was found in the final repository review (AI usage, #20), and all reported
+results use k = 8.
 
 **Exact vs. approximate index** (`results/exp_index_flat_vs_hnsw.csv`):
 
@@ -436,7 +441,7 @@ possible within the free daily token quota (200k tokens/model/day; one full eval
 call adds ~21 s on the free tier. Per-stage timings (plan, retrieval, contradiction analysis, generation, verification)
 are logged in every answer's `timings` field and shown in the app.
 
-**Final configuration (`config.yaml`)**: chunk size 400 / overlap 66 · MiniLM-L6 · HNSW (M 32, ef 64) · top-k 5 ·
+**Final configuration (`config.yaml`, as evaluated)**: chunk size 400 / overlap 66 · MiniLM-L6 · HNSW (M 32, ef 64) · top-k 8 ·
 RRF k 60 · gpt-oss-120b, temperature 0 · NLI deberta-v3-xsmall · MinHash 128/32 bands, threshold 0.8.
 
 ---
