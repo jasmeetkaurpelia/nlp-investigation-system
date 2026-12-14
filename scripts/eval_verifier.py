@@ -19,6 +19,7 @@ Usage: python scripts/eval_verifier.py [--llm]
 import argparse
 import json
 import random
+import re
 
 import _bootstrap  # noqa: F401
 from invest.config import ROOT, load_config
@@ -130,7 +131,8 @@ def main():
         print("running", name)
         res, rows = run(items, fn)
         out[name] = res
-        (ROOT / "results" / f"verifier_rows_{name}.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
+        safe = re.sub(r"[^\w.-]+", "_", name).strip("_")  # model ids contain ':' and '/' (invalid in Windows file names)
+        (ROOT / "results" / f"verifier_rows_{safe}.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
     (ROOT / "results" / "verifier_eval.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

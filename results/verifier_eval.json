@@ -52,5 +52,20 @@
    "supported": 1.0,
    "wrong_cite": 1.0
   }
+ },
+ "llm_self_check (ollama:qwen2.5:3b)": {
+  "n": 96,
+  "accuracy": 0.9688,
+  "unsupported_precision": 0.9639,
+  "unsupported_recall": 1.0,
+  "unsupported_f1": 0.9816,
+  "accuracy_by_kind": {
+   "entity": 1.0,
+   "fabricated": 1.0,
+   "number": 1.0,
+   "period": 1.0,
+   "supported": 0.8125,
+   "wrong_cite": 1.0
+  }
  }
 }

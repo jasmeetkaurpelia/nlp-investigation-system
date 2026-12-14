@@ -89,17 +89,28 @@ def retrieval_scores(inv, strategy, k=10):
 def answer_accuracy(inv, use_llm=False, subset=None, **kw):
     qs = subset or Q
     inv.strict_llm = use_llm  # a quota error aborts the experiment instead of silently using extractive answers
-    acc, lat, ptoks = [], [], []
+    acc, lat, ptoks, llm_s, json_ok, n_cached = [], [], [], [], [], 0
     for q in qs:
         t0 = time.perf_counter()
         res = inv.ask(q["query"], use_llm=use_llm, **kw)
         lat.append(1000 * (time.perf_counter() - t0))
         acc.append(score_answer(q, res)["correct"])
-        if res.get("llm") and res["llm"].get("prompt_tokens"):
-            ptoks.append(res["llm"]["prompt_tokens"])
-    return {"answer_accuracy": round(float(np.mean(acc)), 4), "latency_ms_median": round(float(np.median(lat)), 1),
-            "latency_ms_p90": round(float(np.percentile(lat, 90)), 1),
-            "prompt_tokens_mean": round(float(np.mean(ptoks)), 1) if ptoks else None}
+        L = res.get("llm") or {}
+        if L.get("prompt_tokens"):
+            ptoks.append(L["prompt_tokens"])
+        if L.get("latency_s") is not None:
+            llm_s.append(L["latency_s"])   # latency of the ORIGINAL API/local call (kept in the cache)
+            n_cached += bool(L.get("cached"))
+        if "json_ok" in L:
+            json_ok.append(L["json_ok"])
+    out = {"answer_accuracy": round(float(np.mean(acc)), 4),
+           "pipeline_ms_median": round(float(np.median(lat)), 1), "pipeline_ms_p90": round(float(np.percentile(lat, 90)), 1),
+           "prompt_tokens_mean": round(float(np.mean(ptoks)), 1) if ptoks else None}
+    if llm_s:
+        out.update({"llm_call_s_median": round(float(np.median(llm_s)), 2), "llm_call_s_p90": round(float(np.percentile(llm_s, 90)), 2),
+                    "json_format_ok": round(float(np.mean(json_ok)), 3) if json_ok else None, "n_llm_calls": len(llm_s),
+                    "served_from_cache": n_cached})
+    return out
 
 
 def exp_chunk(cfg, args):

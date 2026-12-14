@@ -1,0 +1,2 @@
+generator,answer_accuracy,pipeline_ms_median,pipeline_ms_p90,prompt_tokens_mean
+extractive (no LLM),1.0,192.1,713.7,
